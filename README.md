@@ -1,16 +1,40 @@
 # Turn-Based Arena: authoritative server
 
-Colyseus 0.18 + TypeScript server for the **Turn-Based Arena** Unity template (a monster-collecting turn-based RPG with
-PvE stages, summons, runes, a shop, chat, guilds, an asynchronous arena and a home island). The server owns every rule:
-battles, rewards, currencies, drops and purchases are computed here, and the Unity client only sends intents.
+![Turn-Based Arena](docs/images/cover.jpg)
 
-The Unity project also ships an Offline backend that runs the same rules locally in C#. You can build the game offline
-first and switch to this server later without changing gameplay code.
+The server of **[Turn-Based Arena RPG Template](https://assetstore.unity.com/packages/slug/414890)** for Unity: a monster-collecting
+RPG with 3D turn-based battles, a story mode, dungeons, a tower, a World Boss, a PvP arena, real-time friendly battles,
+runes and artifacts, guilds, chat, a home island, a shop with in-app purchases and a web GM panel. The template also runs
+offline, without any server.
+
+**[Get it on the Unity Asset Store](https://assetstore.unity.com/packages/slug/414890)** ·
+[Play the WebGL demo](https://bizachicode.com/play/turn-based-arena) ·
+[Documentation](https://bizachi-dev.gitbook.io/turn-based-arena-template/) ·
+[Discord](https://discord.com/invite/EGGj77g3eQ)
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/battle.jpg" alt="Turn-based battle"><br><sub>3D turn-based battles, run on the server</sub></td>
+    <td width="33%"><img src="docs/images/world-boss.jpg" alt="World Boss battle"><br><sub>World Boss shared by every player</sub></td>
+    <td width="33%"><img src="docs/images/monsters.jpg" alt="Monster screen"><br><sub>Monsters, runes and artifacts</sub></td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="docs/images/world-map.jpg" alt="World map"><br><sub>Story map, dungeons and a tower</sub></td>
+    <td width="33%"><img src="docs/images/home-island.jpg" alt="Home island"><br><sub>Home island with production buildings</sub></td>
+    <td width="33%"><img src="docs/images/gm-panel.jpg" alt="GM panel"><br><sub>Web GM panel: players, chat, mail</sub></td>
+  </tr>
+</table>
+
+Node.js 20.9+ · TypeScript · Colyseus 0.18 · Express 4 · Drizzle ORM · MySQL 8+ or MariaDB 10.5+ · Redis 6+
+
+The server owns every rule: battles, rewards, currencies, drops and purchases are computed here, and the Unity client only
+sends intents. The Unity project also ships an Offline backend that runs the same rules locally in C#. You can build the
+game offline first and switch to this server later without changing gameplay code.
 
 Contents: [Requirements](#requirements) | [Quick start](#quick-start-development) |
 [Connecting the Unity client](#connecting-the-unity-client) | [Configuration](#configuration) |
 [Production](#production) | [Database](#database) | [Scripts and tests](#scripts-and-tests) |
-[Project layout](#project-layout) | [Documentation](#documentation)
+[Project layout](#project-layout) | [Documentation](#documentation) | [License](#license)
 
 ## Requirements
 
@@ -168,9 +192,8 @@ wordlists/          server-only chat filter word lists
 
 ## Documentation
 
-The full template guide (Unity project, game data, server setup and an Ubuntu deployment walkthrough) is online at
-https://bizachi-dev.gitbook.io/turn-based-arena-template/. The Unity template is on the Asset Store:
-https://assetstore.unity.com/packages/slug/414890. Support: https://discord.com/invite/EGGj77g3eQ.
+The [full template guide](https://bizachi-dev.gitbook.io/turn-based-arena-template/) covers the Unity project, the game data,
+the server setup and an Ubuntu deployment, step by step. Support is on [Discord](https://discord.com/invite/EGGj77g3eQ).
 
 | Document | Covers |
 | --- | --- |
@@ -187,4 +210,7 @@ https://assetstore.unity.com/packages/slug/414890. Support: https://discord.com/
 
 ## License
 
-See the Unity Asset Store EULA that came with your purchase.
+The source code of this server is under the [MIT License](LICENSE). The Unity project, its art and its scripts are not part
+of this repository: they come with the [template on the Unity Asset Store](https://assetstore.unity.com/packages/slug/414890),
+under the Unity Asset Store EULA. The word lists in `wordlists/ldnoobw/` are under CC BY 4.0, see
+[`wordlists/README.md`](wordlists/README.md).
