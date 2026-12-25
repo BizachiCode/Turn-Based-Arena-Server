@@ -18,7 +18,7 @@ import type { Clock } from "../../shared/kernel/clock.js";
 import { STAGE_DIFFICULTIES, type StageDifficulty } from "../../shared/kernel/types.js";
 import type { DbSession, UnitOfWork } from "../../shared/kernel/unit-of-work.js";
 import type { WalletLedger } from "../economy/wallet-ledger.js";
-import type { RewardGranter } from "../rewards/reward-granter.js";
+import { hasRewards, type RewardGranter } from "../rewards/reward-granter.js";
 import type { RosterCache } from "../roster/roster.cache.js";
 import type { RuneCache } from "../rune/rune.cache.js";
 import type { ShopGrantsDto } from "../shop/shop.dto.js";
@@ -47,10 +47,6 @@ export type NewbieQuestServiceDeps = {
   clock: Clock;
   config: () => NewbieQuestBook;
 };
-
-function hasRewards(payload: NewbieChapterConfig["rewards"]): boolean {
-  return payload.currencies.length + payload.characters.length + payload.constructions.length + payload.scrolls.length + payload.runes.length > 0;
-}
 
 /** Facts loaded once per state/claim (only the ones the book needs). */
 type FactSnapshot = {

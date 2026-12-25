@@ -215,7 +215,7 @@ effect stops if the attacker dies, e.g. from reflected damage):
    without a roll.
 6. Crushing: a non-critical, non-glancing hit with advantage is crushing with `crushingChanceOnElementAdvantage` (100%).
 7. Damage = `(sum(term) + flatDamageBonus) * scaling * C / (C + DEF * (1 - ignoreDefense)) * Brand * DamageReduction
-   * elementMultiplier * glancing(0.7) * crushing(1.3) * critical`, rounded, at least `minimumDamage`.
+   * elementMultiplier * artifacts * glancing(0.7) * crushing(1.3) * critical`, rounded, at least `minimumDamage`.
    - Terms: `stat * multiplier`; `Attack` / `Defense` / `Speed` / `MaxHP` read the attacker (effective stats: stat +
      base * modifier), `TargetMaxHP` / `TargetSpeed` read the unit hit.
    - `scaling` (per hit, with `scalingAmount` = a): `TargetHpLow` 1 + a(1 − target HP ratio), `TargetHpHigh`
@@ -226,6 +226,9 @@ effect stops if the attacker dies, e.g. from reflected damage):
    - Brand ×(1 + magnitude), DamageReduction ×(1 − magnitude) on the target.
    - Critical multiplier = `max(1, cd + CritDamageUp + critDamageBonus)` when `useCriticalDamageStat`, else
      `max(1, critMultiplier + CritDamageUp + critDamageBonus)`.
+   - `artifacts` = `(1 + DamageDealt + AdvantageDamage + BossDamage) * (1 - min(0.5, target DamageReduction))`.
+     AdvantageDamage counts when the attacker's element beats the target, BossDamage against boss units. 1 without
+     artifacts (see "Artifacts").
 8. Damage pipeline on the target: shields absorb first (Shield statuses, then the innate shield), Endure keeps the unit at
    1 HP, HP loss, Sleep breaks on a hit, death (`unit_died`; every status except Unrevivable, shield and turn bar cleared).
 9. Destroy (`destroyMaxHp`): the target's max HP drops by `round(HP damage of the hit * destroyMaxHp)`
@@ -241,7 +244,8 @@ Skill hits and bomb detonations wake Sleep; continuous damage and reflected dama
 
 ## Healing and revive
 
-- Heal = `stat(basis) * healScale + flatHealBonus` (basis = caster if `healFromSource`, else target), rounded, at least
+- Heal = `(stat(basis) * healScale + flatHealBonus) * (1 + caster HealingDone)` (basis = caster if `healFromSource`,
+  else target; HealingDone from artifacts), rounded, at least
   `minimumHeal`; capped at missing HP (`overheal` reports the rest). HealBlock/Unrecoverable → `heal_blocked`.
 - Revive: dead target back with `round(maxHp * reviveHpPercent)` (min 1), cleansing debuffs (`cleanseDebuffsOnRevive`),
   innate shield `maxHp * shieldPercentOnRevive`, ATB `threshold * turnBarPercentOnRevive`. Cooldowns are kept. A dead unit
@@ -353,7 +357,8 @@ appended after.
 
 Applied to the unit stats when the battle is created (percent of base stats, then flat). `modeFilter` limits a leader
 skill to content: `arena`, `dungeon`, `tower` (empty = every content, Unity `LeaderScope.General`). The battle's content
-mode is `arena` for arena battles, otherwise the stage region's kind (`story`, `dungeon`, `tower`).
+mode is `arena` for arena battles, `dungeon` for the World Boss, otherwise the stage region's kind (`story`, `dungeon`,
+`tower`).
 
 ## Rune set specials
 
@@ -363,6 +368,20 @@ Revenge (`counterattackChance`), Vampire (`lifestealPercent` of HP damage dealt 
 lifesteal)`), Nemesis (`atbGainPerHpLostPercent`, blocked by Freeze), Destroy (`destroyMaxHpPercentPerHit` of HP damage,
 `damage.destroyMaxHpCap` battle cap shared with `destroyMaxHp`).
 
+## Artifacts
+
+Added to the unit when the battle is created (rules of the items: [`ARTIFACTS.md`](ARTIFACTS.md)). The main stat is a flat
+bonus like a flat rune stat. CritDamage raises the Critical Damage stat, Lifesteal adds to `lifestealPercent` and
+Counterattack to `counterattackChance` of the rune set effects, so they work like Vampire and Revenge. DamageDealt,
+DamageReduction, AdvantageDamage, BossDamage and HealingDone are stored as fractions in `metadata.artifactEffects` and read
+by the damage and heal formulas. They do not change damage over time, bombs, reflected damage or shields.
+
+## HP scaling basis
+
+A unit can have an `hpScalingBasis`. Amounts that scale with its maximum HP then use that value instead of `maxHp`:
+damage and heal over time, bombs, shields, `MaxHP` / `TargetMaxHP` terms and heals based on maximum HP. The World Boss
+uses it, because its shared HP would make those amounts absurd. Everything else (HP ratio, Destroy, revive) uses `maxHp`.
+
 ## End of battle
 
 - Elimination (PvE: enemy side wiped with no pending wave → victory; player side wiped → defeat).
@@ -370,6 +389,8 @@ lifesteal)`), Nemesis (`atbGainPerHpLostPercent`, blocked by Freeze), Destroy (`
 - `metadata.turnLimit` (> 0): when the global turn counter reaches it after a resolved turn → draw (`winnerSideId` null,
   reason `turn_limit`). The boss ruleset keeps its own rule: at the turn limit the boss side wins while the boss lives,
   otherwise the challengers.
+- World Boss (`world-boss-default`): the battle ends when the team is wiped, when the boss has no HP left or at the turn
+  limit (a draw). The score is the HP the boss lost, whatever the outcome (see [`WORLD_BOSS.md`](WORLD_BOSS.md)).
 
 ## Waves (PvE session)
 

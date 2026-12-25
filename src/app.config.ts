@@ -52,6 +52,7 @@ export const server = defineServer({
     account: defineRoom(rooms.account),
     roster: defineRoom(rooms.roster),
     rune: defineRoom(rooms.rune),
+    artifact: defineRoom(rooms.artifact),
     summon: defineRoom(rooms.summon),
     presence: defineRoom(rooms.presence),
     chat_directory: defineRoom(rooms.chatDirectory),
@@ -63,6 +64,7 @@ export const server = defineServer({
     battle_pve: defineRoom(rooms.battlePve),
     shop: defineRoom(rooms.shop),
     arena: defineRoom(rooms.arena),
+    world_boss: defineRoom(rooms.worldBoss),
     guild: defineRoom(rooms.guild),
     mail: defineRoom(rooms.mail),
     story: defineRoom(rooms.story),
@@ -89,9 +91,11 @@ export const server = defineServer({
     container.jobs.retention.schedule();
     container.jobs.accountPurge.schedule();
     container.jobs.arenaSeasonSweep.schedule();
+    container.jobs.worldBossSweep.schedule();
     // Also once at boot, so a server that was down at the scheduled hour doesn't skip a day.
     void container.jobs.accountPurge.runSafely();
     void container.jobs.arenaSeasonSweep.runSafely();
+    void container.jobs.worldBossSweep.runSafely();
   },
 });
 

@@ -9,8 +9,8 @@ export class BattleSessionAdapter {
 
   constructor(
     private readonly session: BattleSessionPort,
-    /** `arena` sessions settle through the arena service (rating + arena rewards) instead of stage rewards. */
-    readonly mode: "pve" | "arena" = "pve",
+    /** Service that settles the battle: stage rewards, arena (rating) or World Boss (damage score). */
+    readonly mode: "pve" | "arena" | "world_boss" = "pve",
   ) {}
 
   get battleId(): string {

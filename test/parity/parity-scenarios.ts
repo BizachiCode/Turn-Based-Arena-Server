@@ -6,6 +6,7 @@ import {
   PveBattleRuleset,
   PveBattleSession,
   RuneSetRuntimeSystem,
+  WorldBossBattleRuleset,
   SeededBattleRandom,
   StaticCombatFormulaProvider,
   createDefaultCombatFormulaSnapshot,
@@ -31,7 +32,7 @@ export type ParityCommand =
 export type ParityScenario = {
   name: string;
   description: string;
-  rulesetId: "pve-default" | "arena-default" | "boss-default";
+  rulesetId: "pve-default" | "arena-default" | "boss-default" | "world-boss-default";
   formula: ResolvedCombatFormula;
   initialState: BattleState;
   playerSideId: string;
@@ -122,7 +123,9 @@ export function createParityEngine(scenario: Pick<ParityScenario, "rulesetId" | 
     ? new ArenaBattleRuleset()
     : scenario.rulesetId === "boss-default"
       ? new BossBattleRuleset()
-      : new PveBattleRuleset();
+      : scenario.rulesetId === "world-boss-default"
+        ? new WorldBossBattleRuleset()
+        : new PveBattleRuleset();
   return new BattleEngine(ruleset, {
     combatFormulaProvider: new StaticCombatFormulaProvider(scenario.formula),
     runtimeSystems: [new RuneSetRuntimeSystem(), new PassiveRuntimeSystem()],
@@ -338,6 +341,49 @@ function handcrafted(): ParityScenario[] {
     enemies: [
       { id: "boss", side: "bosses", element: "dark", skills: [basic, makeSkill("doom", [dmg(1), statusEffect("Bomb", 1)], { targeting: "AllEnemies", cooldownByLevel: [3] })], stats: { hp: 9000, atk: 120, def: 150, spd: 95 } },
     ],
+  }));
+
+  out.push(scenario({
+    name: "artifact_effects",
+    description: "Artifacts: damage dealt / received, element advantage, bosses and heals; lifesteal and counterattack share the rune set hooks.",
+    players: [
+      { id: "p_dealer", side: "players", element: "fire", skills: [basic, makeSkill("burst", [dmg(1.7, { hits: 2 })], { cooldownByLevel: [3] })], stats: { spd: 112, cr: 0.3 },
+        metadata: { artifactEffects: { damageDealt: 0.06, advantageDamage: 0.1, bossDamage: 0.12 }, runeSetEffects: { lifestealPercent: 0.04, counterattackChance: 0.2 } } },
+      { id: "p_healer", side: "players", element: "light", skills: [basic, makeSkill("mend", [makeEffect({ type: "Heal", damageTerms: [], healScale: 0.2, flatHealBonus: 15 })], { targeting: "AllAllies", targetSide: "Ally", cooldownByLevel: [2] })], stats: { spd: 104 },
+        metadata: { artifactEffects: { healingDone: 0.17, damageReduction: 0.08 } } },
+      { id: "p_tank", side: "players", element: "water", skills: [basic], stats: { hp: 1800, spd: 95 },
+        metadata: { artifactEffects: { damageReduction: 0.9 } } },
+    ],
+    enemies: [
+      { id: "e_wind", side: "enemies", element: "wind", skills: [basic, makeSkill("gale", [dmg(1.2)], { targeting: "AllEnemies", cooldownByLevel: [3] })], stats: { hp: 2200, spd: 101 } },
+      { id: "e_boss", side: "enemies", element: "dark", skills: [basic, makeSkill("venom", [dmg(1.1), statusEffect("ContinuousDamage", 2)], { cooldownByLevel: [2] })], stats: { hp: 3600, spd: 99, atk: 130 },
+        metadata: { artifactEffects: { damageReduction: 0.05 } } },
+    ],
+    mutate: (state) => { state.units.e_boss.isBoss = true; },
+  }));
+
+  out.push(scenario({
+    name: "world_boss",
+    description: "World Boss ruleset: turn limit draw; max-HP based amounts (DoT, bomb, target max HP, own heals and shields) use the scaling basis.",
+    rulesetId: "world-boss-default",
+    metadata: { turnLimit: 40 },
+    players: [
+      { id: "p_poison", side: "players", element: "fire", skills: [basic, makeSkill("venom", [dmg(1), statusEffect("ContinuousDamage", 3), statusEffect("ContinuousDamage", 3)], { cooldownByLevel: [2] })], stats: { spd: 111, acc: 0.5, hp: 2500 },
+        metadata: { artifactEffects: { bossDamage: 0.1 } } },
+      { id: "p_bomber", side: "players", element: "water", skills: [basic, makeSkill("fuse", [dmg(0.7), statusEffect("Bomb", 2)], { cooldownByLevel: [3] })], stats: { spd: 106, acc: 0.5, hp: 2500 } },
+      { id: "p_giantkiller", side: "players", element: "light", skills: [makeSkill("rend", [makeEffect({ damageTerms: [{ source: "TargetMaxHP", multiplier: 0.08 }, { source: "Attack", multiplier: 0.5 }] })])], stats: { spd: 100, hp: 2500 } },
+    ],
+    enemies: [
+      { id: "enemy-1", side: "enemies", element: "dark", skills: [
+        basic,
+        makeSkill("tail", [makeEffect({ damageTerms: [{ source: "MaxHP", multiplier: 0.05 }] })], { targeting: "AllEnemies", cooldownByLevel: [3] }),
+        makeSkill("scales", [statusEffect("Shield", 2, { statusMagnitude: 0.1 }), statusEffect("HpRegen", 2)], { targetSide: "Ally", cooldownByLevel: [4] }),
+      ], stats: { hp: 50_000_000, atk: 110, def: 120, spd: 105 } },
+    ],
+    mutate: (state) => {
+      state.units["enemy-1"].isBoss = true;
+      state.units["enemy-1"].hpScalingBasis = 4000;
+    },
   }));
 
   // Skill-ups: cumulative per-level bonuses (damage, recovery, effect chance) at different unit skill levels.

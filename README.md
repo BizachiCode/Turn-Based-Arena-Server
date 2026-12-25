@@ -87,6 +87,7 @@ files in `game_config/` are read at start and replaced by every import:
 | `currencies.json`, `icons.json` | currencies (caps, recharge, fusion), profile icons | `CurrencyCatalog.ts`, `IconCatalog.ts` |
 | `summons.json`, `shop.json`, `homes.json` | summon scrolls, shop items and IAP settings, home buildings and islands | `SummonCatalog.ts`, `ShopCatalog.ts`, `HomeCatalog.ts` |
 | `rune_sets.json`, `rune_slot_rules.json`, `rune_main_curves.json`, `rune_substat_rolls.json`, `rune_grinds.json`, `rune_config.json` | rune sets and rules | `RuneCatalog.ts` |
+| `artifacts.json`, `world_boss.json` | artifact rules, World Boss events and rewards | `ArtifactCatalog.ts`, `WorldBossCatalog.ts` |
 | `arena.json`, `ranking.json`, `social.json` | arena rules, NPC rivals and seasons; leaderboards; friends, private messages, friendly battles | `ArenaCatalog.ts`, `RankingCatalog.ts`, `SocialCatalog.ts` |
 | `guild.json`, `mail.json`, `missions.json`, `new_player_quests.json`, `attendance.json`, `dialogues.json` | guilds and guild quests, mailbox, daily missions and achievements, beginner quest book, daily check-in, tutorial and story dialogues | the matching `*Catalog.ts` in `src/config/` |
 
@@ -177,6 +178,8 @@ https://assetstore.unity.com/packages/slug/414890. Support: https://discord.com/
 | [`docs/BATTLE_RULES.md`](docs/BATTLE_RULES.md) | combat formulas and rules |
 | [`docs/BATTLE_EVENTS.md`](docs/BATTLE_EVENTS.md) | the battle event stream that the client presents |
 | [`docs/ARENA.md`](docs/ARENA.md) | the asynchronous PvP arena and its seasons |
+| [`docs/ARTIFACTS.md`](docs/ARTIFACTS.md) | artifacts, the gear layer on top of the runes |
+| [`docs/WORLD_BOSS.md`](docs/WORLD_BOSS.md) | the shared boss, its ranking and rewards |
 | [`docs/REALTIME_PVP.md`](docs/REALTIME_PVP.md) | friendly real-time battles and the planned ranked mode |
 | [`docs/IAP.md`](docs/IAP.md) | real-money purchases, demo mode, adding a store |
 | [`docs/SECURITY.md`](docs/SECURITY.md) | security model and the checklist for new features |

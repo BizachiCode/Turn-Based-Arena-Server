@@ -17,7 +17,7 @@ that attack a running server are in [`tools/pentest/README.md`](../tools/pentest
 - The user id always comes from the authenticated room identity (`client.auth`), never from the
   payload; strict schemas reject a payload `userId` like any other unknown field.
 - Every repository method that touches player-owned rows (characters, runes, wallet, home objects,
-  building inventory, shop counters, stage progress, battles, arena profile/defense/battles) has `user_id = <session user>` in its `WHERE` clause, so a
+  building inventory, shop counters, stage progress, battles, arena profile/defense/battles, artifacts, World Boss score) has `user_id = <session user>` in its `WHERE` clause, so a
   foreign uid simply "does not exist" (`*_NOT_FOUND` / `WRONG_LOCATION` / `UNIT_NOT_OWNED`).
 - Battle sessions are bound to the user who started them; `battleId` mismatches are rejected and
   rewards are looked up by `(battle_id, user_id)`.

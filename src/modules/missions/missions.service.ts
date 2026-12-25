@@ -16,7 +16,7 @@ import type { Clock } from "../../shared/kernel/clock.js";
 import { gameDayKey, nextGameDay } from "../../shared/kernel/daily-reset.js";
 import type { DbSession, UnitOfWork } from "../../shared/kernel/unit-of-work.js";
 import type { WalletLedger } from "../economy/wallet-ledger.js";
-import type { RewardGranter } from "../rewards/reward-granter.js";
+import { hasRewards, type RewardGranter } from "../rewards/reward-granter.js";
 import type { RosterCache } from "../roster/roster.cache.js";
 import type { RuneCache } from "../rune/rune.cache.js";
 import type { ShopGrantsDto } from "../shop/shop.dto.js";
@@ -46,10 +46,6 @@ export type MissionServiceDeps = {
   /** Current account level (absolute `account_level` progress). */
   accountLevel: (userId: string, session?: DbSession) => Promise<number>;
 };
-
-function hasRewards(payload: MissionsConfig["dailyBonus"]): boolean {
-  return payload.currencies.length + payload.characters.length + payload.constructions.length + payload.scrolls.length + payload.runes.length > 0;
-}
 
 export class MissionService implements PlayerActivityListener {
   constructor(private readonly deps: MissionServiceDeps) {}

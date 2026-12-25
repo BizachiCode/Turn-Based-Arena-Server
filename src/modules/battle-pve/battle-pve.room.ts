@@ -13,12 +13,16 @@ import { BattleStartGuard } from "./battle-start-guard.js";
 import { BattleRoomPVEState } from "./battle-pve.state.js";
 import type { ArenaBattleService } from "../arena/arena-battle.service.js";
 import { ArenaBattleStartSchema } from "../arena/arena.validation.js";
+import type { WorldBossBattleService } from "../world-boss/world-boss-battle.service.js";
+import { WorldBossBattleStartSchema } from "../world-boss/world-boss.validation.js";
 import { BattleCommandSchema, BattleRefSchema, BattleStartSchema } from "./battle-pve.validation.js";
 
 export type BattlePveRoomDeps = {
   battles: BattlePveService;
   /** Arena attacks (`battle_start_arena`) and their settlement. */
   arena: ArenaBattleService;
+  /** World Boss attacks (`battle_start_world_boss`) and their settlement. */
+  worldBoss: WorldBossBattleService;
   limiter: RateLimiter;
   /** One live battle per player across rooms, devices and processes. */
   activeBattles: ActiveBattleRegistry;
@@ -105,6 +109,17 @@ export class BattlePveRoom extends AuthenticatedRoom<BattleRoomPVEState, BattleP
       formatError: frameError,
       handle: async ({ userId }, req) => {
         const step = await this.beginSession(userId, "arena", () => this.deps.arena.startBattle(userId, req));
+        return this.frameResponse(userId, req.requestId, step);
+      },
+    });
+
+    this.handleAuthenticatedRequest("battle_start_world_boss", {
+      schema: WorldBossBattleStartSchema,
+      invalidPayloadError: "INVALID_REQUEST",
+      rateLimit: limiter,
+      formatError: frameError,
+      handle: async ({ userId }, req) => {
+        const step = await this.beginSession(userId, "world_boss", () => this.deps.worldBoss.startBattle(userId, req));
         return this.frameResponse(userId, req.requestId, step);
       },
     });
@@ -223,11 +238,13 @@ export class BattlePveRoom extends AuthenticatedRoom<BattleRoomPVEState, BattleP
     }
   }
 
-  /** Stage rewards for PvE sessions, rating + arena rewards for arena sessions (both idempotent per battle). */
+  /** Stage rewards, arena rating and rewards or World Boss damage, by session mode (all idempotent per battle). */
   private settle(userId: string, session: BattleSessionAdapter, step: BattlePveSessionStepResult) {
-    return session.mode === "arena"
-      ? this.deps.arena.settle(userId, session.battleId, step.victory === true)
-      : this.deps.battles.settleIfFinished(userId, session.battleId, step);
+    switch (session.mode) {
+      case "arena": return this.deps.arena.settle(userId, session.battleId, step.victory === true);
+      case "world_boss": return this.deps.worldBoss.settle(userId, session.battleId, step);
+      default: return this.deps.battles.settleIfFinished(userId, session.battleId, step);
+    }
   }
 
   /**
@@ -248,17 +265,23 @@ export class BattlePveRoom extends AuthenticatedRoom<BattleRoomPVEState, BattleP
     );
   }
 
-  /** Leaving an arena battle without finishing it counts as a defeat (no escaping a lost fight). */
+  /**
+   * Leaving an arena battle without finishing it counts as a defeat (no escaping a lost fight); leaving a World Boss
+   * battle scores the damage dealt so far.
+   */
   async onLeave(_client: Client, _code?: number): Promise<void> {
     const session = this.session;
     const ownerId = this.sessionOwnerId;
     if (!session || !ownerId) return;
     await this.releaseSlot(ownerId);
-    if (session.mode !== "arena") return;
     try {
-      await this.deps.arena.settle(ownerId, session.battleId, session.lastResult?.finished ? session.lastResult.victory === true : false);
+      if (session.mode === "arena") {
+        await this.deps.arena.settle(ownerId, session.battleId, session.lastResult?.finished ? session.lastResult.victory === true : false);
+      } else if (session.mode === "world_boss") {
+        await this.deps.worldBoss.settle(ownerId, session.battleId, session.lastResult);
+      }
     } catch (error) {
-      this.logger.error(`settling abandoned arena battle ${session.battleId} failed:`, error);
+      this.logger.error(`settling abandoned ${session.mode} battle ${session.battleId} failed:`, error);
     }
   }
 

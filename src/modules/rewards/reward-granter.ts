@@ -1,4 +1,4 @@
-// Grants a reward bundle (`ShopPackPayload` shape: currencies, summon scrolls, characters, runes, buildings) inside the
+// Grants a reward bundle (`ShopPackPayload` shape: currencies, summon scrolls, characters, runes, artifacts, buildings) inside the
 // caller's transaction. Shared by the shop, the mailbox and the guild quests so every reward source grants the same way.
 
 import { AppError } from "../../shared/errors/app-error.js";
@@ -6,6 +6,7 @@ import { ErrorCode } from "../../shared/errors/error-codes.js";
 import type { CurrencyAmount } from "../../shared/kernel/types.js";
 import type { DbSession } from "../../shared/kernel/unit-of-work.js";
 import type { ShopPackPayload } from "../../config/ShopCatalog.js";
+import type { ArtifactService } from "../artifact/artifact.service.js";
 import { mergeAmounts } from "../economy/economy.domain.js";
 import type { WalletLedger } from "../economy/wallet-ledger.js";
 import type { CharacterGrantService } from "../roster/character-grant.service.js";
@@ -21,6 +22,7 @@ export type RewardGranterDeps = {
   characters: CharacterRepository;
   characterGrants: CharacterGrantService;
   runes: RuneService;
+  artifacts: ArtifactService;
   /** Building inventory for `constructions` rewards. */
   constructions: ConstructionInventory;
   scrolls: SummonRules;
@@ -28,7 +30,7 @@ export type RewardGranterDeps = {
 };
 
 export type GrantOptions = {
-  /** `origin` stored on generated runes (e.g. "shop", "mail"). */
+  /** `origin` stored on generated runes and artifacts (e.g. "shop", "mail"). */
   runeOrigin: string;
   /**
    * Grant `constructions` too (default true). The shop plans buildings itself (forceUnique checks before charging) and
@@ -44,12 +46,13 @@ export function hasRewards(payload: ShopPackPayload | null | undefined): payload
     || payload.scrolls.length > 0
     || payload.characters.length > 0
     || payload.runes.length > 0
+    || payload.artifacts.length > 0
     || payload.constructions.some((entry) => Number(entry.count) > 0);
 }
 
 /** Empty grants accumulator. */
 export function emptyGrants(): ShopGrantsDto {
-  return { currencies: [], characters: [], runes: [], constructions: [] };
+  return { currencies: [], characters: [], runes: [], constructions: [], artifacts: [] };
 }
 
 /** Appends `extra` to `target` (currencies merged per id). */
@@ -58,13 +61,14 @@ export function mergeGrants(target: ShopGrantsDto, extra: ShopGrantsDto): void {
   target.characters.push(...extra.characters);
   target.runes.push(...extra.runes);
   target.constructions.push(...extra.constructions);
+  target.artifacts.push(...extra.artifacts);
 }
 
 export class RewardGranter {
   constructor(private readonly deps: RewardGranterDeps) {}
 
   /**
-   * Reward kinds this server cannot grant: unknown currencies, buildings or summon scrolls. Senders
+   * Reward kinds this server cannot grant: unknown currencies, buildings, summon scrolls or artifacts. Senders
    * validate bundles with it so a stored reward never fails when the player claims it.
    */
   unsupported(payload: ShopPackPayload): string[] {
@@ -79,10 +83,13 @@ export class RewardGranter {
     for (const entry of payload.constructions) {
       if (!this.deps.constructions.exists(entry.buildableId)) unsupported.push(`construction:${entry.buildableId}`);
     }
+    for (const entry of payload.artifacts) {
+      if (!this.deps.artifacts.canGrant(entry)) unsupported.push(`artifact:${entry.slot ?? "?"}:${entry.affinity ?? "?"}`);
+    }
     return unsupported;
   }
 
-  /** Grants one bundle inside the caller's transaction. Throws (rolling the caller back) when the roster/runes are full. */
+  /** Grants one bundle inside the caller's transaction. Throws (rolling the caller back) when the roster, rune or artifact inventory is full. */
   async grant(session: DbSession, userId: string, payload: ShopPackPayload, options: GrantOptions): Promise<ShopGrantsDto> {
     const currencies: CurrencyAmount[] = payload.currencies
       .map((entry) => ({ currencyId: entry.currencyId, amount: Number(entry.amount ?? 0) }))
@@ -128,6 +135,14 @@ export class RewardGranter {
     })));
     const runes = await this.deps.runes.grantRunes(session, userId, runeSpecs, { whenFull: "throw" });
 
+    const artifactSpecs = payload.artifacts.flatMap((artifact) => Array.from({ length: artifact.quantity }, () => ({
+      slot: artifact.slot,
+      affinity: artifact.affinity,
+      quality: artifact.quality,
+      origin: options.runeOrigin,
+    })));
+    const artifacts = await this.deps.artifacts.grant(session, userId, artifactSpecs, { whenFull: "throw" });
+
     const constructions: ShopGrantsDto["constructions"] = [];
     if (options.constructions !== false) {
       for (const entry of payload.constructions) {
@@ -147,6 +162,6 @@ export class RewardGranter {
 
     const merged = [...mergeAmounts(currencies)].map(([currencyId, amount]) => ({ currencyId, amount }));
     await this.deps.ledger.credit(session, userId, merged);
-    return { currencies: merged, characters, runes, constructions };
+    return { currencies: merged, characters, runes, constructions, artifacts };
   }
 }

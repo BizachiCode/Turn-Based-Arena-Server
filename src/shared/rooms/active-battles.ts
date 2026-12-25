@@ -4,7 +4,7 @@
 
 import { matchMaker } from "@colyseus/core";
 
-export type ActiveBattleMode = "pve" | "arena" | "pvp";
+export type ActiveBattleMode = "pve" | "arena" | "pvp" | "world_boss";
 
 /** The player's live battle: the room holding it and, once the session is built, its battle id. */
 export type ActiveBattle = {
@@ -40,7 +40,7 @@ function parseEntry(raw: string | null): ActiveBattle | null {
     return {
       roomId: value.roomId,
       battleId: typeof value.battleId === "string" ? value.battleId : null,
-      mode: value.mode === "arena" || value.mode === "pvp" ? value.mode : "pve",
+      mode: value.mode === "arena" || value.mode === "pvp" || value.mode === "world_boss" ? value.mode : "pve",
       sinceUnix: Number(value.sinceUnix) || 0,
     };
   } catch {

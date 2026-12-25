@@ -14,6 +14,7 @@ import type { CharacterRepository } from "../roster/roster.ports.js";
 import type { RuneCache } from "../rune/rune.cache.js";
 import type { RuneService } from "../rune/rune.service.js";
 import type { SummonCurrencyLookup, SummonRules } from "../summon/summon.ports.js";
+import type { ArtifactService } from "../artifact/artifact.service.js";
 import { mergeGrants, RewardGranter } from "../rewards/reward-granter.js";
 import { createLogger } from "../../shared/logger.js";
 import { hasLimit, isAvailable, LIFETIME_WINDOW, planConstructions, priceFor, windowKeyFor, type ConstructionPlan } from "./shop.domain.js";
@@ -40,6 +41,7 @@ export type ShopServiceDeps = {
   characters: CharacterRepository;
   characterGrants: CharacterGrantService;
   runes: RuneService;
+  artifacts: ArtifactService;
   /** Building inventory for `constructions` rewards. */
   constructions: ConstructionInventory;
   progress: MapProgressRepository;

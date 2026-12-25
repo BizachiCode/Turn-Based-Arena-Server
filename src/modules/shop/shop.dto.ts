@@ -1,4 +1,5 @@
 import type { CurrencyAmount, WalletSnapshot } from "../../shared/kernel/types.js";
+import type { ArtifactDto } from "../artifact/artifact.dto.js";
 import type { RuneSyncDto } from "../rune/rune.dto.js";
 import type { ShopCounter } from "./shop.ports.js";
 
@@ -45,6 +46,7 @@ export type ShopGrantsDto = {
   characters: ShopCharacterDto[];
   runes: RuneSyncDto[];
   constructions: ShopConstructionGrantDto[];
+  artifacts: ArtifactDto[];
 };
 
 export type ShopPurchaseDto = {

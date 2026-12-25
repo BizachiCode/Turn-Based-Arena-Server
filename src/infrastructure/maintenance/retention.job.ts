@@ -11,7 +11,7 @@ import { pipeline } from "node:stream/promises";
 import { and, asc, eq, inArray, isNotNull, lt, or } from "drizzle-orm";
 import type { Database } from "../database/drizzle.js";
 import { affectedRows } from "../database/drizzle-unit-of-work.js";
-import { auditEvents, pveBattles, serverLogs, userRefreshTokenLog, userRefreshTokens, userRequestResults, userShopPurchases } from "../database/schema/index.js";
+import { auditEvents, pveBattles, serverLogs, userRefreshTokenLog, userRefreshTokens, userRequestResults, userShopPurchases, worldBossBattles } from "../database/schema/index.js";
 import { createLogger } from "../../shared/logger.js";
 
 const logger = createLogger("RetentionJob");
@@ -41,6 +41,8 @@ export type RetentionOptions = {
   serverLogDays?: number;
   /** Stored responses of idempotent requests (`user_request_results`) older than this are deleted (default 7). */
   requestResultDays?: number;
+  /** World Boss attacks (`world_boss_battles`) older than this are deleted; the totals stay per player (default 30). */
+  worldBossBattleDays?: number;
 };
 
 export class RetentionJob {
@@ -113,6 +115,7 @@ export class RetentionJob {
   private async purgeOperationalTables(batch: number, day: (days: number) => Date): Promise<void> {
     const targets = [
       { label: "server_logs", cutoff: day(this.options.serverLogDays ?? 14), purge: (cutoff: Date) => this.database.delete(serverLogs).where(lt(serverLogs.createdAt, cutoff)).limit(batch) },
+      { label: "world_boss_battles", cutoff: day(this.options.worldBossBattleDays ?? 30), purge: (cutoff: Date) => this.database.delete(worldBossBattles).where(lt(worldBossBattles.createdAt, cutoff)).limit(batch) },
       { label: "user_request_results", cutoff: day(this.options.requestResultDays ?? 7), purge: (cutoff: Date) => this.database.delete(userRequestResults).where(lt(userRequestResults.createdAt, cutoff)).limit(batch) },
     ];
     for (const { label, cutoff, purge } of targets) {

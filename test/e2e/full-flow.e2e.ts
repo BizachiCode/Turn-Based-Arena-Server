@@ -328,6 +328,108 @@ describe("e2e: guest → stage → battle → rewards → shop", function () {
     await rivalArena.leave();
   });
 
+  it("claims artifacts from the mailbox and equips, upgrades, locks and sells them", async () => {
+    const sent = await adminPost("/mail/send", {
+      target: player.userId,
+      title: "Artifacts",
+      body: "For the test",
+      attachments: {
+        currencies: [{ currencyId: "GO", amount: 10_000 }],
+        artifacts: [
+          { slot: "Element", affinity: "fire_element", quality: 5, quantity: 1 },
+          { slot: "Element", affinity: "water_element", quality: 2, quantity: 1 },
+        ],
+      },
+    });
+    assert.equal(sent.ok, true, JSON.stringify(sent));
+    const mail = await player.client.joinOrCreate("mail", { accessToken: player.accessToken });
+    const claimed: any = await mail.request("mail/claimAll", {});
+    assert.equal(claimed.ok, true, JSON.stringify(claimed));
+    assert.equal(claimed.grants.artifacts.length, 2);
+    await mail.leave();
+
+    const artifact = await player.client.joinOrCreate("artifact", { accessToken: player.accessToken });
+    const list: any = await artifact.request("artifacts/list", {});
+    const fire = list.items.find((a: { affinity: string }) => a.affinity === "fire_element");
+    const water = list.items.find((a: { affinity: string }) => a.affinity === "water_element");
+    assert.deepEqual([fire.quality, fire.level, fire.lines.length, water.lines.length], [5, 0, 4, 1]);
+
+    const wrong: any = await artifact.request("artifacts/equip", { artifactUid: water.uid, characterUid: unitUids[0] });
+    assert.equal(wrong.error, "ARTIFACT_WRONG_AFFINITY");
+    const worn: any = await artifact.request("artifacts/equip", { artifactUid: fire.uid, characterUid: unitUids[0] });
+    assert.equal(worn.artifact.equippedToUid, unitUids[0]);
+    const moved: any = await artifact.request("artifacts/equip", { artifactUid: fire.uid, characterUid: unitUids[1] });
+    assert.equal(moved.artifact.equippedToUid, unitUids[1], "a worn artifact moves to the other monster");
+
+    const upgrade: any = await artifact.request("artifacts/upgrade", { artifactUid: fire.uid, levels: 3, requestId: "e2e-artifact-up" });
+    assert.equal(upgrade.ok, true, JSON.stringify(upgrade));
+    assert.deepEqual([upgrade.artifact.level, upgrade.levels, upgrade.spent], [3, 3, 4500]);
+    const replay: any = await artifact.request("artifacts/upgrade", { artifactUid: fire.uid, levels: 3, requestId: "e2e-artifact-up" });
+    assert.deepEqual([replay.replayed, replay.artifact.level], [true, 3]);
+
+    const refused: any = await artifact.request("artifacts/sell", { artifactUids: [fire.uid, water.uid] });
+    assert.equal(refused.error, "ARTIFACT_EQUIPPED");
+    await artifact.request("artifacts/lock", { artifactUid: water.uid, locked: true });
+    const locked: any = await artifact.request("artifacts/sell", { artifactUids: [water.uid] });
+    assert.equal(locked.error, "ARTIFACT_LOCKED");
+    await artifact.request("artifacts/lock", { artifactUid: water.uid, locked: false });
+    const sold: any = await artifact.request("artifacts/sell", { artifactUids: [water.uid] });
+    assert.deepEqual([sold.removedUids, sold.gained], [[water.uid], 2000]);
+    assert.equal(sold.wallet.GO, upgrade.wallet.GO + 2000);
+
+    const after: any = await artifact.request("artifacts/list", {});
+    assert.deepEqual(after.items.map((a: { uid: string; lines: unknown[] }) => [a.uid, a.lines.length]), [[fire.uid, 4]]);
+    await artifact.leave();
+  });
+
+  it("attacks the World Boss: attempts, shared HP, ranking and the reward of the attack", async () => {
+    const room = await player.client.joinOrCreate("world_boss", { accessToken: player.accessToken });
+    const before: any = await room.request("world_boss/state", {});
+    assert.equal(before.ok, true, JSON.stringify(before));
+    assert.deepEqual([before.event.open, before.me.attemptsLeft, before.me.rank], [true, 3, null]);
+
+    const battle: Room = await player.client.joinOrCreate("battle_pve", { accessToken: player.accessToken });
+    let frame: any = await battle.request("battle_start_world_boss", { uidsInSlots: unitUids, leaderSlotIndex: 0, requestId: "wb" });
+    assert.equal(frame.ok, true, JSON.stringify({ error: frame.error, message: frame.message }));
+    assert.equal(frame.state.mode, "world-boss");
+    for (let step = 0; step < 400 && !frame.finished; step++) {
+      const next: any = await battle.request("battle_auto", { requestId: `w${step}`, battleId: frame.battleId });
+      if (next.error === "RATE_LIMIT") { await new Promise((resolve) => setTimeout(resolve, 300)); continue; }
+      assert.equal(next.ok, true, `step ${step}: ${next.error}`);
+      frame = next;
+    }
+    assert.equal(frame.finished, true);
+    const { worldBoss, grants, mailed } = frame.result;
+    assert.ok(worldBoss.damage > 0, "the attack dealt damage");
+    assert.deepEqual([worldBoss.counted, worldBoss.newBest, mailed], [true, true, false]);
+    assert.equal(worldBoss.totalDamage, worldBoss.damage);
+    assert.equal(worldBoss.hp, before.event.hp - worldBoss.damage);
+    assert.ok(grants.currencies.length > 0);
+    await battle.leave();
+
+    const after: any = await room.request("world_boss/state", {});
+    assert.deepEqual([after.me.attemptsLeft, after.me.attacks, after.me.totalDamage], [2, 1, worldBoss.damage]);
+    assert.equal(after.event.hp, worldBoss.hp);
+    assert.equal(after.event.participants, before.event.participants + 1);
+    const ranking: any = await room.request("world_boss/ranking", {});
+    assert.deepEqual(ranking.me, { rank: after.me.rank, damage: worldBoss.damage });
+    assert.ok(!JSON.stringify(ranking).includes(player.userId), "no internal ids leak");
+
+    // Leaving in the middle of an attack scores the damage dealt so far and spends the attempt.
+    const quitter: Room = await player.client.joinOrCreate("battle_pve", { accessToken: player.accessToken });
+    const started: any = await quitter.request("battle_start_world_boss", { uidsInSlots: unitUids, leaderSlotIndex: 0 });
+    assert.equal(started.ok, true, JSON.stringify({ error: started.error, message: started.message }));
+    await quitter.leave();
+    let left: any = null;
+    for (let attempt = 0; attempt < 30; attempt++) {
+      left = await room.request("world_boss/state", {});
+      if (left.me.attacks === 2) break;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    assert.deepEqual([left.me.attemptsLeft, left.me.attacks], [1, 2]);
+    await room.leave();
+  });
+
   it("a repeated requestId returns the stored response (real database) and the logs are readable in the GM API", async () => {
     const map = await player.client.joinOrCreate("map", { accessToken: player.accessToken });
     const payload = { regionId: "region_1", stageId: "region_1_stage_1", difficulty: "Easy", uidsInSlots: unitUids, leaderSlotIndex: 0, requestId: "e2e-start-1" };

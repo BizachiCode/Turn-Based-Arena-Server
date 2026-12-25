@@ -151,6 +151,8 @@ describe("RosterService", () => {
     characters.add(USER, { uid: "D", characterId: "c1" });
     reserved.add("D");
     await assert.rejects(roster.powerUp(USER, "T", ["D"]), isError("ROSTER_IN_DEFENSE"));
+    await assert.rejects(roster.evolve(USER, "T", ["D"]), isError("ROSTER_IN_DEFENSE"));
+    assert.equal(characters.records.has("D"), true, "defender kept");
     reserved.clear();
   });
 

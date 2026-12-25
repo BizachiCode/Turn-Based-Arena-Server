@@ -6,7 +6,7 @@ import type { BattleState } from "../battle-core/index.js";
 import type { PvpStepResult } from "./pvp-battle-session.js";
 
 /** Opponent unit metadata never sent to the other player. */
-const PRIVATE_UNIT_METADATA = ["rosterUid", "equippedRuneUids"];
+const PRIVATE_UNIT_METADATA = ["rosterUid", "equippedRuneUids", "equippedArtifactUids"];
 
 export function perspectiveState(state: BattleState, viewerSideId: string): BattleState {
   const view = structuredClone(state);

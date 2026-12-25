@@ -173,6 +173,7 @@ function sanitizeCharacter(c: any): CharacterDTO {
   return {
     id: typeof c?.id === "string" ? c.id : "",
     element: typeof c?.element === "string" ? c.element : (c?.element ?? null),
+    role: typeof c?.role === "string" && c.role.trim().length > 0 ? c.role.trim() : null,
     naturalStars: isNum(c?.naturalStars) ? Math.max(1, Math.min(6, Math.floor(c.naturalStars))) : 1,
 
     baseStats: sanitizeStats(c?.baseStats),

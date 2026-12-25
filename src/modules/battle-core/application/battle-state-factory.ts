@@ -21,6 +21,8 @@ export type CreateBattleUnitInput = {
   isBoss?: boolean;
   skillLevels?: Record<string, number>;
   turnBar?: number;
+  /** See `BattleStatusState.hpScalingBasis`. */
+  hpScalingBasis?: number | null;
   metadata?: Record<string, unknown>;
   skills?: CharacterSkillDTO[];
   passives?: CharacterPassiveDTO[];
@@ -188,6 +190,7 @@ export function createBattleUnitState(input: CreateBattleUnitInput): BattleUnitS
     awakeningIndex,
     currentHp: Math.max(1, Math.round(resolvedStats.hp)),
     maxHp: Math.max(1, Math.round(resolvedStats.hp)),
+    ...(input.hpScalingBasis ? { hpScalingBasis: input.hpScalingBasis } : {}),
     shield: Math.max(0, Math.round(resolvedStats.sh)),
     turnBar: Number.isFinite(input.turnBar) ? Math.max(0, input.turnBar as number) : 0,
     turnThreshold: 1000,

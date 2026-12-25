@@ -428,13 +428,19 @@ function applyPeriodicHealing(state: BattleStatusState, amount: number, status: 
   }];
 }
 
+/** Max HP used by amounts that scale with it (see `BattleStatusState.hpScalingBasis`). */
+export function hpScalingBasisOf(state: Pick<BattleStatusState, "maxHp" | "hpScalingBasis">): number {
+  const basis = Number(state.hpScalingBasis ?? 0);
+  return basis > 0 ? basis : state.maxHp;
+}
+
 function computePeriodicAmount(state: BattleStatusState, status: BattleActiveStatus): number {
   let percent = status.percentPerTurn > 0 ? status.percentPerTurn : status.magnitude;
   if (!(percent > 0)) {
     const fallback = status.status === "HpRegen" ? 0.15 : 0.05;
     percent = fallback;
   }
-  const scaled = Math.round(state.maxHp * percent * Math.max(1, status.stacks));
+  const scaled = Math.round(hpScalingBasisOf(state) * percent * Math.max(1, status.stacks));
   return Math.max(1, scaled);
 }
 
@@ -446,6 +452,7 @@ export function createBattleStatusState(
     stats: seed.stats,
     currentHp: seed.currentHp ?? seed.maxHp,
     maxHp: seed.maxHp,
+    ...(seed.hpScalingBasis ? { hpScalingBasis: seed.hpScalingBasis } : {}),
     shield: seed.shield ?? 0,
     turnBar: seed.turnBar ?? 0,
     turnThreshold: seed.turnThreshold ?? 1000,
@@ -517,7 +524,7 @@ function computeStatusValue(params: ApplyStatusParams, magnitude: number, target
     }
     case "Shield": {
       if (magnitude > 1) return Math.max(0, Math.round(magnitude));
-      const basis = params.source?.maxHp ?? target.maxHp;
+      const basis = hpScalingBasisOf(params.source ?? target);
       return Math.max(0, Math.round(basis * magnitude));
     }
     case "Bomb":
@@ -1134,7 +1141,7 @@ export function tickStatusesEndOfTurn(
       if (state.currentHp <= 0) continue;
 
       const bombDamage = Math.max(0, status.value ?? 0)
-        + (status.percentPerTurn > 0 ? Math.round(state.maxHp * status.percentPerTurn) : 0);
+        + (status.percentPerTurn > 0 ? Math.round(hpScalingBasisOf(state) * status.percentPerTurn) : 0);
       if (bombDamage > 0) {
         events.push(...applyDamage(state, bombDamage, {
           sourceId: status.sourceId ?? null,

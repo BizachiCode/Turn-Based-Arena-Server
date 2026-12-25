@@ -262,7 +262,7 @@ export class MailService {
       await this.deps.audit.record({
         userId,
         kind: "MAIL_CLAIM",
-        meta: { mailId: mail.id, category: mail.category, currencies: grants.currencies, characters: grants.characters.length, runes: grants.runes.length },
+        meta: { mailId: mail.id, category: mail.category, currencies: grants.currencies, characters: grants.characters.length, runes: grants.runes.length, artifacts: grants.artifacts.length },
       }, session);
       return grants;
     });

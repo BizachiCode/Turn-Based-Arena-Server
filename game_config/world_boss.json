@@ -1,0 +1,464 @@
+{
+  "enabled": true,
+  "anchor": "2026-01-05T00:00:00Z",
+  "cycleDays": 7,
+  "activeDays": 7,
+  "settleDelayMinutes": 15,
+  "attemptsPerDay": 3,
+  "resetHourUtc": 0,
+  "turnLimit": 80,
+  "frontSlots": 4,
+  "backSlots": 0,
+  "rankingSize": 50,
+  "bosses": [
+    {
+      "id": "inferno_dragon",
+      "name": "Inferno Dragon",
+      "characterId": "dragon_fire",
+      "star": 6,
+      "level": 40,
+      "awakeningIndex": 0,
+      "skillLevels": [],
+      "maxHp": 50000000,
+      "hpScalingFactor": 1.0,
+      "attackFactor": 1.0,
+      "defenseFactor": 1.0,
+      "speedBonus": 0
+    },
+    {
+      "id": "abyssal_dragon",
+      "name": "Abyssal Dragon",
+      "characterId": "dragon_water",
+      "star": 6,
+      "level": 40,
+      "awakeningIndex": 0,
+      "skillLevels": [],
+      "maxHp": 50000000,
+      "hpScalingFactor": 1.0,
+      "attackFactor": 1.0,
+      "defenseFactor": 1.0,
+      "speedBonus": 0
+    },
+    {
+      "id": "earthen_dragon",
+      "name": "Earthen Dragon",
+      "characterId": "dragon_ground",
+      "star": 6,
+      "level": 40,
+      "awakeningIndex": 0,
+      "skillLevels": [],
+      "maxHp": 50000000,
+      "hpScalingFactor": 1.0,
+      "attackFactor": 1.0,
+      "defenseFactor": 1.0,
+      "speedBonus": 0
+    },
+    {
+      "id": "radiant_dragon",
+      "name": "Radiant Dragon",
+      "characterId": "dragon_light",
+      "star": 6,
+      "level": 40,
+      "awakeningIndex": 0,
+      "skillLevels": [],
+      "maxHp": 50000000,
+      "hpScalingFactor": 1.0,
+      "attackFactor": 1.0,
+      "defenseFactor": 1.0,
+      "speedBonus": 0
+    },
+    {
+      "id": "umbral_dragon",
+      "name": "Umbral Dragon",
+      "characterId": "dragon_dark",
+      "star": 6,
+      "level": 40,
+      "awakeningIndex": 0,
+      "skillLevels": [],
+      "maxHp": 50000000,
+      "hpScalingFactor": 1.0,
+      "attackFactor": 1.0,
+      "defenseFactor": 1.0,
+      "speedBonus": 0
+    }
+  ],
+  "damageTiers": [
+    {
+      "id": "f",
+      "name": "F",
+      "minDamage": 0,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 3000
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": []
+      }
+    },
+    {
+      "id": "e",
+      "name": "E",
+      "minDamage": 5000,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 6000
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": []
+      }
+    },
+    {
+      "id": "d",
+      "name": "D",
+      "minDamage": 15000,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 10000
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "minDamage": 30000,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 15000
+          },
+          {
+            "currencyId": "DM",
+            "amount": 5
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "name": "B",
+      "minDamage": 60000,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 22000
+          },
+          {
+            "currencyId": "DM",
+            "amount": 10
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "a",
+      "name": "A",
+      "minDamage": 120000,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 30000
+          },
+          {
+            "currencyId": "DM",
+            "amount": 15
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "s",
+      "name": "S",
+      "minDamage": 250000,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 45000
+          },
+          {
+            "currencyId": "DM",
+            "amount": 25
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quality": 3,
+            "quantity": 1
+          },
+          {
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ss",
+      "name": "SS",
+      "minDamage": 500000,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 60000
+          },
+          {
+            "currencyId": "DM",
+            "amount": 40
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quality": 4,
+            "quantity": 1
+          },
+          {
+            "quantity": 1
+          }
+        ]
+      }
+    }
+  ],
+  "rankTiers": [
+    {
+      "id": "rank_1",
+      "maxRank": 1,
+      "maxPercent": 0,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 500000
+          },
+          {
+            "currencyId": "DM",
+            "amount": 500
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quality": 5,
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "rank_3",
+      "maxRank": 3,
+      "maxPercent": 0,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 350000
+          },
+          {
+            "currencyId": "DM",
+            "amount": 350
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quality": 5,
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "rank_10",
+      "maxRank": 10,
+      "maxPercent": 0,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 250000
+          },
+          {
+            "currencyId": "DM",
+            "amount": 250
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quality": 4,
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "top_10",
+      "maxRank": 0,
+      "maxPercent": 10,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 150000
+          },
+          {
+            "currencyId": "DM",
+            "amount": 150
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quality": 4,
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "top_50",
+      "maxRank": 0,
+      "maxPercent": 50,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 80000
+          },
+          {
+            "currencyId": "DM",
+            "amount": 80
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quality": 3,
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "all",
+      "maxRank": 0,
+      "maxPercent": 100,
+      "rewards": {
+        "currencies": [
+          {
+            "currencyId": "GO",
+            "amount": 40000
+          },
+          {
+            "currencyId": "DM",
+            "amount": 40
+          }
+        ],
+        "scrolls": [],
+        "characters": [],
+        "runes": [],
+        "constructions": [],
+        "artifacts": [
+          {
+            "quantity": 1
+          }
+        ]
+      }
+    }
+  ],
+  "defeatRewards": {
+    "currencies": [
+      {
+        "currencyId": "DM",
+        "amount": 100
+      }
+    ],
+    "scrolls": [],
+    "characters": [],
+    "runes": [],
+    "constructions": [],
+    "artifacts": [
+      {
+        "quality": 3,
+        "quantity": 1
+      }
+    ]
+  }
+}

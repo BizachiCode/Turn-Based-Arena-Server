@@ -143,6 +143,10 @@ import { toCharacterDtoList } from "../modules/roster/roster.mapper.js";
 import { DrizzleCharacterRepository } from "../modules/roster/roster.repository.js";
 import { RosterRoom } from "../modules/roster/roster.room.js";
 import { RosterService } from "../modules/roster/roster.service.js";
+import { ArtifactGenerator } from "../modules/artifact/artifact.generator.js";
+import { DrizzleArtifactRepository } from "../modules/artifact/artifact.repository.js";
+import { ArtifactRoom } from "../modules/artifact/artifact.room.js";
+import { ArtifactService } from "../modules/artifact/artifact.service.js";
 import { RuneCache } from "../modules/rune/rune.cache.js";
 import { RuneGenerator } from "../modules/rune/rune.generator.js";
 import { toRuneDto } from "../modules/rune/rune.mapper.js";
@@ -159,6 +163,14 @@ import { GooglePlayVerifier, loadGoogleServiceAccount, type GoogleServiceAccount
 import { AppleAppStoreVerifier, loadAppleRootCertificates } from "../modules/shop/iap/apple-app-store.verifier.js";
 import { DrizzleIapTransactionRepository } from "../modules/shop/iap/iap.repository.js";
 import { getArenaConfig, loadArenaConfigOnce, reloadArenaConfigFromFile } from "../config/ArenaCatalog.js";
+import { getWorldBossConfig, loadWorldBossConfigOnce, reloadWorldBossConfigFromFile } from "../config/WorldBossCatalog.js";
+import { WorldBossJob } from "../infrastructure/maintenance/world-boss.job.js";
+import { WorldBossBattleService } from "../modules/world-boss/world-boss-battle.service.js";
+import { WorldBossSessionFactory } from "../modules/world-boss/world-boss-session.factory.js";
+import { DrizzleWorldBossRepository } from "../modules/world-boss/world-boss.repository.js";
+import { WorldBossRoom } from "../modules/world-boss/world-boss.room.js";
+import { WorldBossService } from "../modules/world-boss/world-boss.service.js";
+import { getArtifactConfig, loadArtifactConfigOnce, reloadArtifactConfigFromFile } from "../config/ArtifactCatalog.js";
 import { getCharacterById } from "../config/CharacterCatalog.js";
 import { getGuildConfig, loadGuildConfigOnce, reloadGuildConfigFromFile } from "../config/GuildCatalog.js";
 import { getMailConfig, loadMailConfigOnce, reloadMailConfigFromFile } from "../config/MailCatalog.js";
@@ -336,6 +348,20 @@ export function createContainer(options: ContainerOptions) {
   const runeGenerator = new RuneGenerator(runeRules, random);
   const runes = new RuneService(runesRepo, runeGenerator, runeRules, ledger, runeCache, uow, activity, idempotency);
 
+  const artifacts = new ArtifactService({
+    artifacts: new DrizzleArtifactRepository(database),
+    generator: new ArtifactGenerator(getArtifactConfig, random),
+    config: getArtifactConfig,
+    wearer: (characterId) => {
+      const character = getCharacterById(characterId);
+      return character ? { element: character.element ?? null, role: character.role ?? null } : undefined;
+    },
+    ledger,
+    uow,
+    idempotency,
+    audit,
+  });
+
   const summons = new SummonService(summonRules, currencyRules, characterRules, characterGrants, ledger, rosterCache, random, uow, activity, clock,
     new DrizzleSummonCounterRepository(database), idempotency);
   const awakening = new AwakeningService(characters, characterRules, ledger, rosterCache, uow, activity, idempotency);
@@ -378,6 +404,7 @@ export function createContainer(options: ContainerOptions) {
   const battleSessionSources = {
     loadRoster: async (userId: string, uids: string[]) => toCharacterDtoList(await characters.listByUids(userId, uids)),
     loadEquippedRunes: async (userId: string, uids: string[]) => (await runes.listEquippedOn(userId, uids)).map(toRuneDto),
+    loadEquippedArtifacts: (userId: string, uids: string[]) => artifacts.listEquippedOn(userId, uids),
   };
   const battleSessions = new BattlePveSessionFactory(battleSessionSources);
 
@@ -391,6 +418,7 @@ export function createContainer(options: ContainerOptions) {
     characters,
     characterGrants,
     runes,
+    artifacts,
     constructions: homes,
     scrolls: summonRules,
     currencies: currencyRules,
@@ -438,6 +466,32 @@ export function createContainer(options: ContainerOptions) {
     config: getArenaConfig,
     activity,
     seasons: arenaSeasons,
+  });
+
+  // ── World Boss (shared HP and ranking; event rewards are mailed) ─────
+  const worldBossRepo = new DrizzleWorldBossRepository(database);
+  const worldBoss = new WorldBossService({
+    repo: worldBossRepo,
+    uow,
+    clock,
+    audit,
+    config: getWorldBossConfig,
+    characterElement: (characterId) => getCharacterById(characterId)?.element ?? null,
+    mail,
+  });
+  const worldBossBattles = new WorldBossBattleService({
+    worldBoss,
+    repo: worldBossRepo,
+    sessions: new WorldBossSessionFactory(battleSessionSources),
+    rewards,
+    ledger,
+    mail,
+    rosterCache,
+    runeCache,
+    uow,
+    clock,
+    audit,
+    config: getWorldBossConfig,
   });
 
   // ── Story / tutorial ────────────────────────────────────────────────
@@ -542,6 +596,7 @@ export function createContainer(options: ContainerOptions) {
     characters,
     characterGrants,
     runes,
+    artifacts,
     constructions: homes,
     progress: mapProgress,
     scrolls: summonRules,
@@ -558,7 +613,9 @@ export function createContainer(options: ContainerOptions) {
 
   const catalogs = new CatalogService(config.configDir);
   catalogs.register({ fileName: "shop.json", loadOnce: loadShopCatalogOnce, reloadFromFile: reloadShopCatalogFromFile });
+  catalogs.register({ fileName: "artifacts.json", loadOnce: loadArtifactConfigOnce, reloadFromFile: reloadArtifactConfigFromFile });
   catalogs.register({ fileName: "arena.json", loadOnce: loadArenaConfigOnce, reloadFromFile: reloadArenaConfigFromFile });
+  catalogs.register({ fileName: "world_boss.json", loadOnce: loadWorldBossConfigOnce, reloadFromFile: reloadWorldBossConfigFromFile });
   catalogs.register({ fileName: "guild.json", loadOnce: loadGuildConfigOnce, reloadFromFile: reloadGuildConfigFromFile });
   catalogs.register({ fileName: "mail.json", loadOnce: loadMailConfigOnce, reloadFromFile: reloadMailConfigFromFile });
   catalogs.register({ fileName: "dungeons.json", loadOnce: loadDungeonConfigOnce, reloadFromFile: reloadDungeonConfigFromFile });
@@ -647,6 +704,7 @@ export function createContainer(options: ContainerOptions) {
   });
   const accountPurge = new AccountPurgeJob(accounts);
   const arenaSeasonSweep = new ArenaSeasonJob(arenaSeasons);
+  const worldBossSweep = new WorldBossJob(worldBoss);
 
   // Leaderboards (top lists cached in memory + Redis for `refreshSeconds`; `ranking.json`).
   const ranking = new RankingService({
@@ -726,6 +784,7 @@ export function createContainer(options: ContainerOptions) {
     account: bindRoom(AccountRoom, { accounts, queryLimiter: limiters.query, accountLimiter: limiters.account }),
     roster: bindRoom(RosterRoom, { roster, queryLimiter: limiters.query, mutationLimiter: limiters.mutation }),
     rune: bindRoom(RuneRoom, { runes, queryLimiter: limiters.query, mutationLimiter: limiters.mutation, devTools: config.devTools }),
+    artifact: bindRoom(ArtifactRoom, { artifacts, queryLimiter: limiters.query, mutationLimiter: limiters.mutation }),
     summon: bindRoom(SummonRoom, { summons, limiter: limiters.mutation }),
     presence: bindRoom(PresenceRoom, {
       presence,
@@ -744,11 +803,13 @@ export function createContainer(options: ContainerOptions) {
     battlePve: bindRoom(BattlePveRoom, {
       battles,
       arena: arenaBattles,
+      worldBoss: worldBossBattles,
       limiter: limiters.battle,
       activeBattles,
       reconnectSeconds: () => getSocialConfig().battleRooms.reconnectSeconds,
     }),
     arena: bindRoom(ArenaRoom, { arena, queryLimiter: limiters.query, mutationLimiter: limiters.mutation }),
+    worldBoss: bindRoom(WorldBossRoom, { worldBoss, queryLimiter: limiters.query }),
     shop: bindRoom(ShopRoom, { shop, queryLimiter: limiters.query, mutationLimiter: limiters.mutation }),
     guild: bindRoom(GuildRoom, { guilds, quests: guildQuests, queryLimiter: limiters.query, mutationLimiter: limiters.mutation }),
     mail: bindRoom(MailRoom, { mail, queryLimiter: limiters.query, mutationLimiter: limiters.mutation }),
@@ -777,8 +838,8 @@ export function createContainer(options: ContainerOptions) {
     authenticator,
     sessions,
     limiters,
-    services: { auth, accounts, economy, ledger, profiles, roster, runes, summons, awakening, maps, homes, chat, guildChat, presence, grants, adminPlayers, adminEdits, adminAnalytics, adminGuilds, adminModeration, adminReports, adminConfig, adminLogs, reports, textFilter, catalogs, progression, battles, battleRewards, dungeons, shop, arena, arenaBattles, arenaSeasons, guilds, guildQuests, mail, story, missions, attendance, newbieQuests, towers, ranking, activity, friends, dms, friendlyBattles, playerStatus },
-    jobs: { retention, accountPurge, arenaSeasonSweep },
+    services: { auth, accounts, economy, ledger, profiles, roster, runes, artifacts, summons, awakening, maps, homes, chat, guildChat, presence, grants, adminPlayers, adminEdits, adminAnalytics, adminGuilds, adminModeration, adminReports, adminConfig, adminLogs, reports, textFilter, catalogs, progression, battles, battleRewards, dungeons, shop, arena, arenaBattles, arenaSeasons, worldBoss, worldBossBattles, guilds, guildQuests, mail, story, missions, attendance, newbieQuests, towers, ranking, activity, friends, dms, friendlyBattles, playerStatus },
+    jobs: { retention, accountPurge, arenaSeasonSweep, worldBossSweep },
     activeBattles,
     logStore,
     runtime,

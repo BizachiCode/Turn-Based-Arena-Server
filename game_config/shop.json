@@ -66,14 +66,16 @@
                         "quality": 0,
                         "quantity": 2
                     }
-                ]
+                ],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -136,14 +138,16 @@
                         "quality": 0,
                         "quantity": 1
                     }
-                ]
+                ],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -205,14 +209,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -262,14 +268,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -319,14 +327,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -376,7 +386,8 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [
@@ -388,7 +399,8 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -438,14 +450,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -495,14 +509,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -552,14 +568,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -609,14 +627,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -666,14 +686,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -723,14 +745,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -780,14 +804,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -837,14 +863,16 @@
                         "quantity": 1
                     }
                 ],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -894,14 +922,16 @@
                         "quantity": 11
                     }
                 ],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -951,14 +981,16 @@
                         "quantity": 5
                     }
                 ],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1011,14 +1043,16 @@
                         "quality": 0,
                         "quantity": 1
                     }
-                ]
+                ],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1071,14 +1105,16 @@
                         "quality": 0,
                         "quantity": 3
                     }
-                ]
+                ],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1131,14 +1167,16 @@
                         "quality": 5,
                         "quantity": 1
                     }
-                ]
+                ],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1189,14 +1227,16 @@
                     }
                 ],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1247,14 +1287,16 @@
                     }
                 ],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1308,14 +1350,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1382,14 +1426,16 @@
                         "quality": 0,
                         "quantity": 1
                     }
-                ]
+                ],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1439,14 +1485,16 @@
                         "quantity": 1
                     }
                 ],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1499,14 +1547,16 @@
                         "quality": 0,
                         "quantity": 2
                     }
-                ]
+                ],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1556,14 +1606,16 @@
                         "quantity": 3
                     }
                 ],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1613,14 +1665,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1670,14 +1724,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1727,14 +1783,16 @@
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1789,14 +1847,16 @@
                 ],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         },
         {
@@ -1846,14 +1906,16 @@
                         "quantity": 1
                     }
                 ],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             },
             "firstPurchaseBonus": {
                 "currencies": [],
                 "characters": [],
                 "constructions": [],
                 "scrolls": [],
-                "runes": []
+                "runes": [],
+                "artifacts": []
             }
         }
     ],

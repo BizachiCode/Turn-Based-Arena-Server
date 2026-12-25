@@ -10,6 +10,7 @@ import { MonsterProgression } from "../src/modules/progression/progression.rules
 import { CharacterGrantService } from "../src/modules/roster/character-grant.service";
 import { RosterCache } from "../src/modules/roster/roster.cache";
 import { RuneCache } from "../src/modules/rune/rune.cache";
+import type { ArtifactService } from "../src/modules/artifact/artifact.service";
 import type { RuneService } from "../src/modules/rune/rune.service";
 import { isAvailable, priceFor, windowKeyFor } from "../src/modules/shop/shop.domain";
 import type { ShopCounter, ShopRepository } from "../src/modules/shop/shop.ports";
@@ -129,6 +130,7 @@ function setup(options: { iap?: IapReceiptValidator | null } = {}) {
     characters,
     characterGrants: new CharacterGrantService(characters, characterRules, progression, () => characters.capacity),
     runes: { grantRunes: async () => [] } as unknown as RuneService,
+    artifacts: { grant: async () => [] } as unknown as ArtifactService,
     constructions: homes,
     progress,
     scrolls: { get: () => undefined },

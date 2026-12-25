@@ -39,6 +39,11 @@ export type BattleStatusState = {
   stats: BattleUnitStats;
   currentHp: number;
   maxHp: number;
+  /**
+   * HP used by the amounts that scale with the unit's max HP (periodic damage and heals, bombs, HP-based skill terms,
+   * shields). Unset = `maxHp`. The World Boss sets it because its shared HP would make those amounts absurd.
+   */
+  hpScalingBasis?: number | null;
   /** Total absorb: innate shield (stats / revive) + remaining value of every active Shield status. */
   shield: number;
   turnBar: number;

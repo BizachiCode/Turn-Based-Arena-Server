@@ -6,6 +6,8 @@ import {
   mergeBattleRuneSetEffects,
   type BattleRuneSetEffects,
 } from "../domain/rune-set-effects";
+import { createEmptyBattleArtifactEffects, type BattleArtifactEffects } from "../domain/artifact-effects";
+import type { ArtifactDto } from "../../artifact/artifact.dto";
 import type { RuneDto, SubstatDto } from "../../rune/rune.dto";
 
 function clamp01(value: number): number {
@@ -47,6 +49,8 @@ export type BuildPlayerBattleStatsResult = {
   setEffects: BattleRuneSetEffects;
   teamAuraBonuses: StatsDTO;
   teamAuraSetEffects: BattleRuneSetEffects;
+  equippedArtifacts: ArtifactDto[];
+  artifactEffects: BattleArtifactEffects;
 };
 
 export type BuildPlayerBattleStatsInput = {
@@ -55,6 +59,8 @@ export type BuildPlayerBattleStatsInput = {
   level: number;
   awakeningIndex: number;
   equippedRunes?: RuneDto[];
+  /** Artifacts worn by the unit (at most one per slot). */
+  equippedArtifacts?: ArtifactDto[];
 };
 
 function addPercentBonuses(target: StatsDTO, bonus?: {
@@ -183,6 +189,35 @@ function accumulateRuneStat(flatStats: StatsDTO, percentStats: StatsDTO, stat: s
   addPercentStat(percentStats, stat, value);
 }
 
+/**
+ * Adds one artifact: the flat main stat and its effect lines. Critical damage goes to the stat; Lifesteal and
+ * Counterattack share the rune set mechanics (chances and fractions add up); the rest is read by the damage formula.
+ */
+function accumulateArtifact(
+  artifact: ArtifactDto,
+  flatStats: StatsDTO,
+  percentStats: StatsDTO,
+  setEffects: BattleRuneSetEffects,
+  artifactEffects: BattleArtifactEffects,
+): void {
+  accumulateRuneStat(flatStats, percentStats, artifact.mainStatType, Math.max(0, Math.round(Number(artifact.mainStatValue ?? 0))));
+
+  for (const line of Array.isArray(artifact.lines) ? artifact.lines : []) {
+    const value = Math.max(0, Number(line.value ?? 0)) / 100;
+    if (!Number.isFinite(value) || value <= 0) continue;
+    switch (line.effect) {
+      case "DamageDealt": artifactEffects.damageDealt += value; break;
+      case "DamageReduction": artifactEffects.damageReduction += value; break;
+      case "AdvantageDamage": artifactEffects.advantageDamage += value; break;
+      case "BossDamage": artifactEffects.bossDamage += value; break;
+      case "HealingDone": artifactEffects.healingDone += value; break;
+      case "CritDamage": percentStats.cd += value; break;
+      case "Lifesteal": setEffects.lifestealPercent += value; break;
+      case "Counterattack": setEffects.counterattackChance += value; break;
+    }
+  }
+}
+
 function totalSubstatValue(substat: SubstatDto): number {
   return Math.max(0, Number(substat.value ?? 0)) + Math.max(0, Number(substat.grind ?? 0));
 }
@@ -244,7 +279,9 @@ export function buildPlayerBattleStats(input: BuildPlayerBattleStatsInput): Buil
   }
 
   const equippedRunes = Array.isArray(input.equippedRunes) ? input.equippedRunes : [];
-  if (equippedRunes.length === 0) {
+  const equippedArtifacts = Array.isArray(input.equippedArtifacts) ? input.equippedArtifacts : [];
+  const artifactEffects = createEmptyBattleArtifactEffects();
+  if (equippedRunes.length === 0 && equippedArtifacts.length === 0) {
     return {
       baseStats: baseResult.stats,
       finalStats: baseResult.stats,
@@ -253,6 +290,8 @@ export function buildPlayerBattleStats(input: BuildPlayerBattleStatsInput): Buil
       setEffects: createEmptyBattleRuneSetEffects(),
       teamAuraBonuses: createEmptyStats(),
       teamAuraSetEffects: createEmptyBattleRuneSetEffects(),
+      equippedArtifacts: [],
+      artifactEffects,
     };
   }
 
@@ -315,6 +354,7 @@ export function buildPlayerBattleStats(input: BuildPlayerBattleStatsInput): Buil
   }
 
   addStats(percentStats, selfSetBonuses);
+  for (const artifact of equippedArtifacts) accumulateArtifact(artifact, flatStats, percentStats, setEffects, artifactEffects);
 
   return {
     baseStats: baseResult.stats,
@@ -324,5 +364,7 @@ export function buildPlayerBattleStats(input: BuildPlayerBattleStatsInput): Buil
     setEffects,
     teamAuraBonuses,
     teamAuraSetEffects: mergeBattleRuneSetEffects(teamAuraSetEffects),
+    equippedArtifacts,
+    artifactEffects,
   };
 }

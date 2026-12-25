@@ -38,7 +38,7 @@ export type CreateArenaSessionInput = {
 
 /** Uids and ids of the defender's units are never sent to the attacker. */
 function hideDefenderIdentity<T extends { metadata?: Record<string, unknown> }>(unit: T): T {
-  const { rosterUid: _uid, equippedRuneUids: _runes, ...metadata } = unit.metadata ?? {};
+  const { rosterUid: _uid, equippedRuneUids: _runes, equippedArtifactUids: _artifacts, ...metadata } = unit.metadata ?? {};
   return { ...unit, metadata };
 }
 

@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import * as fsp from "node:fs/promises";
 import { z } from "zod";
+import { ARTIFACT_SLOTS } from "./artifact-constants.js";
 import { locateCatalogFile } from "./catalog-file-locator.js";
 
 const ITEM_TYPES = ["Currency", "Character", "Construction", "SummonScroll", "RunePack", "Cosmetic", "Pack", "Subscription", "Custom"] as const;
@@ -69,12 +70,22 @@ const RuneGrantSchema = z.object({
   quantity: int(1).pipe(z.number().min(1).max(50)),
 });
 
+/** Artifacts (Unity `ShopPackPayload.Artifacts`, docs/ARTIFACTS.md); null / "" / 0 fields are rolled. */
+const ArtifactGrantSchema = z.object({
+  slot: z.preprocess(unsetToNull, z.enum(ARTIFACT_SLOTS).nullable()).default(null),
+  /** Element id (Element slot) or character role (Role slot); needs a slot. */
+  affinity: z.preprocess(unsetToNull, z.string().max(64).nullable()).default(null),
+  quality: z.preprocess((raw) => { const v = unsetToNull(raw); return v == null ? null : Number(v); }, z.number().int().min(1).max(5).nullable()).default(null),
+  quantity: int(1).pipe(z.number().min(1).max(50)),
+});
+
 export const ShopPackPayloadSchema = z.object({
   currencies: z.array(CurrencyGrantSchema).default([]),
   characters: z.array(CharacterGrantSchema).default([]),
   constructions: z.array(ConstructionGrantSchema).default([]),
   scrolls: z.array(ScrollGrantSchema).default([]),
   runes: z.array(RuneGrantSchema).default([]),
+  artifacts: z.array(ArtifactGrantSchema).default([]),
 });
 
 export const ShopItemSchema = z.object({
@@ -110,8 +121,8 @@ export const ShopItemSchema = z.object({
     weekStartsOn: int(1).pipe(z.number().min(0).max(6)),
     resetHourUtc: int(0).pipe(z.number().min(0).max(23)),
   }).default({ scope: "None", maxPurchases: 1, giveFirstPurchaseBonus: false, uniquePerAccount: false, weekStartsOn: 1, resetHourUtc: 0 }),
-  rewards: ShopPackPayloadSchema.default({ currencies: [], characters: [], constructions: [], scrolls: [], runes: [] }),
-  firstPurchaseBonus: ShopPackPayloadSchema.default({ currencies: [], characters: [], constructions: [], scrolls: [], runes: [] }),
+  rewards: ShopPackPayloadSchema.prefault({}),
+  firstPurchaseBonus: ShopPackPayloadSchema.prefault({}),
 });
 
 /** Trimmed text; empty means "not set" (null). */
@@ -149,7 +160,7 @@ export type ShopPackPayload = z.infer<typeof ShopPackPayloadSchema>;
 
 /** A payload that grants nothing (catalog defaults). */
 export function emptyPayload(): ShopPackPayload {
-  return { currencies: [], characters: [], constructions: [], scrolls: [], runes: [] };
+  return { currencies: [], characters: [], constructions: [], scrolls: [], runes: [], artifacts: [] };
 }
 export type ShopItem = z.infer<typeof ShopItemSchema>;
 export type ShopCatalog = z.infer<typeof ShopCatalogSchema>;

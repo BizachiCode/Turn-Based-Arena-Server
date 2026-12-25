@@ -19,6 +19,7 @@ import {
   resolveEffectiveSkillIds,
   type CreateBattleUnitInput,
 } from "../battle-core";
+import type { ArtifactDto } from "../artifact/artifact.dto";
 import type { CharacterDto } from "../roster/roster.dto";
 import type { RuneDto } from "../rune/rune.dto";
 import { resolvePveEnemies } from "./BattlePveEnemyResolver";
@@ -30,6 +31,8 @@ export type BattlePveSessionSources = {
   loadRoster(userId: string, uids: string[]): Promise<CharacterDto[]>;
   /** Runes equipped on the given characters. */
   loadEquippedRunes(userId: string, characterUids: string[]): Promise<RuneDto[]>;
+  /** Artifacts worn by the given characters (omitted = battles without artifacts). */
+  loadEquippedArtifacts?(userId: string, characterUids: string[]): Promise<ArtifactDto[]>;
 };
 
 export type CreateBattlePveSessionInput = {
@@ -289,10 +292,10 @@ export function validateFormationSlots(uidsInSlots: string[], leaderSlotIndex: n
   return slots;
 }
 
-/** One unit of a team about to be built: roster data, formation slot and equipped runes. */
-export type TeamBuildEntry = { slotIndex: number; rosterEntry: CharacterDto; runes: RuneDto[] };
+/** One unit of a team about to be built: roster data, formation slot, equipped runes and artifacts. */
+export type TeamBuildEntry = { slotIndex: number; rosterEntry: CharacterDto; runes: RuneDto[]; artifacts?: ArtifactDto[] };
 
-/** Loads the units of `slots` owned by `userId` with their equipped runes (`UNIT_NOT_OWNED` when one is missing). */
+/** Loads the units of `slots` owned by `userId` with their equipped runes and artifacts (`UNIT_NOT_OWNED` when one is missing). */
 export async function loadTeamEntries(sources: BattlePveSessionSources, userId: string, slots: SelectedSlot[]): Promise<TeamBuildEntry[]> {
   const selectedUids = slots.map((slot) => slot.uid);
   const rosterEntries = await sources.loadRoster(userId, selectedUids);
@@ -309,15 +312,21 @@ export async function loadTeamEntries(sources: BattlePveSessionSources, userId: 
     equippedRunesByUid.set(rune.equippedToUid, current);
   }
 
+  const artifactsByUid = new Map<string, ArtifactDto[]>();
+  for (const artifact of (await sources.loadEquippedArtifacts?.(userId, selectedUids)) ?? []) {
+    if (!artifact.equippedToUid) continue;
+    artifactsByUid.set(artifact.equippedToUid, [...(artifactsByUid.get(artifact.equippedToUid) ?? []), artifact]);
+  }
+
   return slots.map((slot) => {
     const rosterEntry = rosterByUid.get(slot.uid);
     if (!rosterEntry) throw new BattlePveSessionError("UNIT_NOT_OWNED");
-    return { slotIndex: slot.slotIndex, rosterEntry, runes: equippedRunesByUid.get(slot.uid) ?? [] };
+    return { slotIndex: slot.slotIndex, rosterEntry, runes: equippedRunesByUid.get(slot.uid) ?? [], artifacts: artifactsByUid.get(slot.uid) ?? [] };
   });
 }
 
 /**
- * The player build pipeline for one team: stats from the roster entry + equipped runes + rune sets + the team's
+ * The player build pipeline for one team: stats from the roster entry + equipped runes + rune sets + artifacts + the team's
  * shared auras. Used for the player's units in PvE and for both teams of an arena battle.
  */
 export function buildTeamUnits(
@@ -340,6 +349,7 @@ export function buildTeamUnits(
       level: rosterEntry.level,
       awakeningIndex: rosterEntry.awakeningIndex,
       equippedRunes: entry.runes,
+      equippedArtifacts: entry.artifacts,
     });
 
     for (const key of Object.keys(sharedTeamAuraBonuses) as Array<keyof StatsDTO>) {
@@ -370,6 +380,8 @@ export function buildTeamUnits(
       slotIndex: entry.slotIndex,
       row: entry.slotIndex < options.frontSlots ? "Frontline" : "Backline",
       equippedRuneUids: entry.playerBuild.equippedRunes.map((rune) => rune.uid),
+      equippedArtifactUids: entry.playerBuild.equippedArtifacts.map((artifact) => artifact.uid),
+      artifactEffects: entry.playerBuild.artifactEffects,
       completedRuneSets: entry.playerBuild.completedSets,
       runeSetEffects: mergeBattleRuneSetEffects(entry.playerBuild.setEffects, sharedTeamAuraSetEffects),
     },

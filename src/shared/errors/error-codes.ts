@@ -58,6 +58,23 @@ export const ErrorCode = {
   RUNE_AT_MAX_LEVEL:           "RUNE_AT_MAX_LEVEL",
   RUNE_DELETE_FAILED:          "RUNE_DELETE_FAILED",
 
+  // ── Artifacts ─────────────────────────────────────────────────────────
+  ARTIFACTS_DISABLED:          "ARTIFACTS_DISABLED",
+  ARTIFACT_INVALID_PAYLOAD:    "ARTIFACT_INVALID_PAYLOAD",
+  ARTIFACT_CAPACITY_FULL:      "ARTIFACT_CAPACITY_FULL",
+  ARTIFACT_NOT_FOUND:          "ARTIFACT_NOT_FOUND",
+  /** The monster has another element (Element artifact) or role (Role artifact). */
+  ARTIFACT_WRONG_AFFINITY:     "ARTIFACT_WRONG_AFFINITY",
+  ARTIFACT_AT_MAX_LEVEL:       "ARTIFACT_AT_MAX_LEVEL",
+  ARTIFACT_LOCKED:             "ARTIFACT_LOCKED",
+  ARTIFACT_EQUIPPED:           "ARTIFACT_EQUIPPED",
+
+  // ── World Boss ────────────────────────────────────────────────────────
+  WORLD_BOSS_DISABLED:         "WORLD_BOSS_DISABLED",
+  /** Break between two events. */
+  WORLD_BOSS_CLOSED:           "WORLD_BOSS_CLOSED",
+  WORLD_BOSS_NO_ATTEMPTS:      "WORLD_BOSS_NO_ATTEMPTS",
+
   // ── Profile ───────────────────────────────────────────────────────────
   PROFILE_NAME_TAKEN:          "PROFILE_NAME_TAKEN",
   PROFILE_INVALID_ICON:        "PROFILE_INVALID_ICON",

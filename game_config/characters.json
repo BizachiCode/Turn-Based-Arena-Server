@@ -1,10 +1,11 @@
 {
     "version": "1.0",
-    "generatedAtUnix": 1792356696,
+    "generatedAtUnix": 1798167937,
     "characters": [
         {
             "id": "alien_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 2332,
@@ -813,6 +814,7 @@
         {
             "id": "alien_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 2265,
@@ -1614,6 +1616,7 @@
         {
             "id": "alien_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 2132,
@@ -2454,6 +2457,7 @@
         {
             "id": "alien_light",
             "element": "light_element",
+            "role": "Support",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3668,
@@ -3261,6 +3265,7 @@
         {
             "id": "alien_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 2265,
@@ -4096,6 +4101,7 @@
         {
             "id": "alpaking_fire",
             "element": "fire_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3668,
@@ -5758,6 +5764,7 @@
         {
             "id": "alpaking_water",
             "element": "water_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4002,
@@ -7931,6 +7938,7 @@
         {
             "id": "alpaking_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3868,
@@ -9527,6 +9535,7 @@
         {
             "id": "alpaking_light",
             "element": "light_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3935,
@@ -11042,6 +11051,7 @@
         {
             "id": "alpaking_dark",
             "element": "dark_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3735,
@@ -12865,6 +12875,7 @@
         {
             "id": "arcanist_fire",
             "element": "fire_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3802,
@@ -13795,6 +13806,7 @@
         {
             "id": "arcanist_water",
             "element": "water_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3735,
@@ -14766,6 +14778,7 @@
         {
             "id": "arcanist_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3668,
@@ -15656,6 +15669,7 @@
         {
             "id": "arcanist_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3534,
@@ -16516,6 +16530,7 @@
         {
             "id": "arcanist_dark",
             "element": "dark_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3601,
@@ -17440,6 +17455,7 @@
         {
             "id": "armabee_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4136,
@@ -18452,6 +18468,7 @@
         {
             "id": "armabee_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4002,
@@ -19506,6 +19523,7 @@
         {
             "id": "armabee_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3802,
@@ -20547,6 +20565,7 @@
         {
             "id": "armabee_light",
             "element": "light_element",
+            "role": "HP",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4136,
@@ -21565,6 +21584,7 @@
         {
             "id": "armabee_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4269,
@@ -22534,6 +22554,7 @@
         {
             "id": "assassin_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3401,
@@ -23434,6 +23455,7 @@
         {
             "id": "assassin_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4069,
@@ -24358,6 +24380,7 @@
         {
             "id": "assassin_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3534,
@@ -25214,6 +25237,7 @@
         {
             "id": "assassin_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3468,
@@ -26218,6 +26242,7 @@
         {
             "id": "assassin_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3668,
@@ -27149,6 +27174,7 @@
         {
             "id": "barbarian_fire",
             "element": "fire_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 4136,
@@ -27994,6 +28020,7 @@
         {
             "id": "barbarian_water",
             "element": "water_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 4269,
@@ -28814,6 +28841,7 @@
         {
             "id": "barbarian_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3868,
@@ -29615,6 +29643,7 @@
         {
             "id": "barbarian_light",
             "element": "light_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3935,
@@ -30386,6 +30415,7 @@
         {
             "id": "barbarian_dark",
             "element": "dark_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3735,
@@ -31197,6 +31227,7 @@
         {
             "id": "battle_bunny_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3601,
@@ -32001,6 +32032,7 @@
         {
             "id": "battle_bunny_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3735,
@@ -32845,6 +32877,7 @@
         {
             "id": "battle_bunny_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3668,
@@ -33653,6 +33686,7 @@
         {
             "id": "battle_bunny_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3868,
@@ -34563,6 +34597,7 @@
         {
             "id": "battle_bunny_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3000,
@@ -35487,6 +35522,7 @@
         {
             "id": "birb_fire",
             "element": "fire_element",
+            "role": "Support",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3334,
@@ -36212,6 +36248,7 @@
         {
             "id": "birb_water",
             "element": "water_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 4670,
@@ -37013,6 +37050,7 @@
         {
             "id": "birb_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3802,
@@ -37820,6 +37858,7 @@
         {
             "id": "birb_light",
             "element": "light_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 4002,
@@ -38464,6 +38503,7 @@
         {
             "id": "birb_dark",
             "element": "dark_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 4269,
@@ -39364,6 +39404,7 @@
         {
             "id": "bone_pirate_fire",
             "element": "fire_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3601,
@@ -40197,6 +40238,7 @@
         {
             "id": "bone_pirate_water",
             "element": "water_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3802,
@@ -40972,6 +41014,7 @@
         {
             "id": "bone_pirate_ground",
             "element": "ground_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3735,
@@ -41720,6 +41763,7 @@
         {
             "id": "bone_pirate_light",
             "element": "light_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3868,
@@ -42549,6 +42593,7 @@
         {
             "id": "bone_pirate_dark",
             "element": "dark_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3668,
@@ -43329,6 +43374,7 @@
         {
             "id": "cactoro_fire",
             "element": "fire_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3668,
@@ -44193,6 +44239,7 @@
         {
             "id": "cactoro_water",
             "element": "water_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 4069,
@@ -45057,6 +45104,7 @@
         {
             "id": "cactoro_ground",
             "element": "ground_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 4269,
@@ -46012,6 +46060,7 @@
         {
             "id": "cactoro_light",
             "element": "light_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3935,
@@ -46829,6 +46878,7 @@
         {
             "id": "cactoro_dark",
             "element": "dark_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3735,
@@ -47644,6 +47694,7 @@
         {
             "id": "captain_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4002,
@@ -48613,6 +48664,7 @@
         {
             "id": "captain_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3735,
@@ -49468,6 +49520,7 @@
         {
             "id": "captain_ground",
             "element": "ground_element",
+            "role": "Defense",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4002,
@@ -50323,6 +50376,7 @@
         {
             "id": "captain_light",
             "element": "light_element",
+            "role": "Support",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4202,
@@ -51185,6 +51239,7 @@
         {
             "id": "captain_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3935,
@@ -52139,6 +52194,7 @@
         {
             "id": "chick_fire",
             "element": "fire_element",
+            "role": "Support",
             "naturalStars": 1,
             "baseStats": {
                 "hp": 2532,
@@ -52839,6 +52895,7 @@
         {
             "id": "chick_water",
             "element": "water_element",
+            "role": "Support",
             "naturalStars": 1,
             "baseStats": {
                 "hp": 2399,
@@ -53539,6 +53596,7 @@
         {
             "id": "chick_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 1,
             "baseStats": {
                 "hp": 2666,
@@ -54239,6 +54297,7 @@
         {
             "id": "chick_light",
             "element": "light_element",
+            "role": "Support",
             "naturalStars": 1,
             "baseStats": {
                 "hp": 2599,
@@ -54939,6 +54998,7 @@
         {
             "id": "chick_dark",
             "element": "dark_element",
+            "role": "Support",
             "naturalStars": 1,
             "baseStats": {
                 "hp": 2599,
@@ -55639,6 +55699,7 @@
         {
             "id": "deckhand_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3067,
@@ -56519,6 +56580,7 @@
         {
             "id": "deckhand_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3200,
@@ -57474,6 +57536,7 @@
         {
             "id": "deckhand_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 2933,
@@ -58429,6 +58492,7 @@
         {
             "id": "deckhand_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3000,
@@ -59344,6 +59408,7 @@
         {
             "id": "deckhand_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 2866,
@@ -60264,6 +60329,7 @@
         {
             "id": "demon_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3935,
@@ -61062,6 +61128,7 @@
         {
             "id": "demon_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4002,
@@ -61793,6 +61860,7 @@
         {
             "id": "demon_ground",
             "element": "ground_element",
+            "role": "HP",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4202,
@@ -62711,6 +62779,7 @@
         {
             "id": "demon_light",
             "element": "light_element",
+            "role": "HP",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4136,
@@ -63531,6 +63600,7 @@
         {
             "id": "demon_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3802,
@@ -64351,6 +64421,7 @@
         {
             "id": "devilkin_dark",
             "element": "dark_element",
+            "role": "Support",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3513,
@@ -64894,6 +64965,7 @@
         {
             "id": "dragon_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3601,
@@ -65817,6 +65889,7 @@
         {
             "id": "dragon_water",
             "element": "water_element",
+            "role": "Defense",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4536,
@@ -66699,6 +66772,7 @@
         {
             "id": "dragon_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4002,
@@ -67557,6 +67631,7 @@
         {
             "id": "dragon_light",
             "element": "light_element",
+            "role": "HP",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 5332,
@@ -68308,6 +68383,7 @@
         {
             "id": "dragon_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4269,
@@ -69315,6 +69391,7 @@
         {
             "id": "druid_fire",
             "element": "fire_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4202,
@@ -70234,6 +70311,7 @@
         {
             "id": "druid_water",
             "element": "water_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3935,
@@ -71153,6 +71231,7 @@
         {
             "id": "druid_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4002,
@@ -72004,6 +72083,7 @@
         {
             "id": "druid_light",
             "element": "light_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4336,
@@ -72810,6 +72890,7 @@
         {
             "id": "druid_dark",
             "element": "dark_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4069,
@@ -73779,6 +73860,7 @@
         {
             "id": "duelist_fire",
             "element": "fire_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4136,
@@ -74629,6 +74711,7 @@
         {
             "id": "duelist_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3735,
@@ -75506,6 +75589,7 @@
         {
             "id": "duelist_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3735,
@@ -76371,6 +76455,7 @@
         {
             "id": "duelist_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3868,
@@ -77182,6 +77267,7 @@
         {
             "id": "duelist_dark",
             "element": "dark_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3802,
@@ -78275,6 +78361,7 @@
         {
             "id": "engineer_fire",
             "element": "fire_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3601,
@@ -79164,6 +79251,7 @@
         {
             "id": "engineer_water",
             "element": "water_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3334,
@@ -79931,6 +80019,7 @@
         {
             "id": "engineer_ground",
             "element": "ground_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3468,
@@ -80707,6 +80796,7 @@
         {
             "id": "engineer_light",
             "element": "light_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3668,
@@ -81595,6 +81685,7 @@
         {
             "id": "engineer_dark",
             "element": "dark_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3468,
@@ -82362,6 +82453,7 @@
         {
             "id": "fish_fire",
             "element": "fire_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3468,
@@ -83242,6 +83334,7 @@
         {
             "id": "fish_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3468,
@@ -84098,6 +84191,7 @@
         {
             "id": "fish_ground",
             "element": "ground_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3468,
@@ -84985,6 +85079,7 @@
         {
             "id": "fish_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3468,
@@ -85832,6 +85927,7 @@
         {
             "id": "fish_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3468,
@@ -86717,6 +86813,7 @@
         {
             "id": "frogman_fire",
             "element": "fire_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3267,
@@ -87626,6 +87723,7 @@
         {
             "id": "frogman_water",
             "element": "water_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3134,
@@ -88486,6 +88584,7 @@
         {
             "id": "frogman_ground",
             "element": "ground_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3200,
@@ -89395,6 +89494,7 @@
         {
             "id": "frogman_light",
             "element": "light_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3334,
@@ -90173,6 +90273,7 @@
         {
             "id": "frogman_dark",
             "element": "dark_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3401,
@@ -91082,6 +91183,7 @@
         {
             "id": "ghost_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3534,
@@ -91916,6 +92018,7 @@
         {
             "id": "ghost_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3000,
@@ -92791,6 +92894,7 @@
         {
             "id": "ghost_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3735,
@@ -93585,6 +93689,7 @@
         {
             "id": "ghost_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3000,
@@ -94429,6 +94534,7 @@
         {
             "id": "ghost_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 4002,
@@ -95238,6 +95344,7 @@
         {
             "id": "glub_fire",
             "element": "fire_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 4269,
@@ -96050,6 +96157,7 @@
         {
             "id": "glub_water",
             "element": "water_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3534,
@@ -96888,6 +96996,7 @@
         {
             "id": "glub_ground",
             "element": "ground_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 4069,
@@ -97788,6 +97897,7 @@
         {
             "id": "glub_light",
             "element": "light_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3868,
@@ -98599,6 +98709,7 @@
         {
             "id": "glub_dark",
             "element": "dark_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3668,
@@ -99484,6 +99595,7 @@
         {
             "id": "goleling_fire",
             "element": "fire_element",
+            "role": "Defense",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3802,
@@ -100360,6 +100472,7 @@
         {
             "id": "goleling_water",
             "element": "water_element",
+            "role": "Defense",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3534,
@@ -101313,6 +101426,7 @@
         {
             "id": "goleling_ground",
             "element": "ground_element",
+            "role": "Defense",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3601,
@@ -102213,6 +102327,7 @@
         {
             "id": "goleling_light",
             "element": "light_element",
+            "role": "Defense",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3668,
@@ -103068,6 +103183,7 @@
         {
             "id": "goleling_dark",
             "element": "dark_element",
+            "role": "Defense",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3534,
@@ -104024,6 +104140,7 @@
         {
             "id": "greenblob_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 2866,
@@ -104714,6 +104831,7 @@
         {
             "id": "greenblob_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 2532,
@@ -105446,6 +105564,7 @@
         {
             "id": "greenblob_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 2399,
@@ -106333,6 +106452,7 @@
         {
             "id": "greenblob_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 3067,
@@ -107064,6 +107184,7 @@
         {
             "id": "greenblob_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 3134,
@@ -107877,6 +107998,7 @@
         {
             "id": "headless_fire",
             "element": "fire_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3468,
@@ -108651,6 +108773,7 @@
         {
             "id": "headless_water",
             "element": "water_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3334,
@@ -109462,6 +109585,7 @@
         {
             "id": "headless_ground",
             "element": "ground_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3601,
@@ -110310,6 +110434,7 @@
         {
             "id": "headless_light",
             "element": "light_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3668,
@@ -111202,6 +111327,7 @@
         {
             "id": "headless_dark",
             "element": "dark_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3534,
@@ -112126,6 +112252,7 @@
         {
             "id": "hywirl_fire",
             "element": "fire_element",
+            "role": "HP",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3735,
@@ -112986,6 +113113,7 @@
         {
             "id": "hywirl_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3534,
@@ -113872,6 +114000,7 @@
         {
             "id": "hywirl_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3401,
@@ -114643,6 +114772,7 @@
         {
             "id": "hywirl_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3468,
@@ -115571,6 +115701,7 @@
         {
             "id": "hywirl_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3334,
@@ -116607,6 +116738,7 @@
         {
             "id": "jelly_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 2466,
@@ -117448,6 +117580,7 @@
         {
             "id": "jelly_water",
             "element": "water_element",
+            "role": "Support",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 3334,
@@ -118249,6 +118382,7 @@
         {
             "id": "jelly_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 3000,
@@ -119056,6 +119190,7 @@
         {
             "id": "jelly_light",
             "element": "light_element",
+            "role": "Support",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 2933,
@@ -119865,6 +120000,7 @@
         {
             "id": "jelly_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 2800,
@@ -120666,6 +120802,7 @@
         {
             "id": "jungle_ape_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3735,
@@ -121630,6 +121767,7 @@
         {
             "id": "jungle_ape_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3802,
@@ -122674,6 +122812,7 @@
         {
             "id": "jungle_ape_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3802,
@@ -123712,6 +123851,7 @@
         {
             "id": "jungle_ape_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3735,
@@ -124756,6 +124896,7 @@
         {
             "id": "jungle_ape_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3802,
@@ -125754,6 +125895,7 @@
         {
             "id": "kitty_fire",
             "element": "fire_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3668,
@@ -126598,6 +126740,7 @@
         {
             "id": "kitty_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3200,
@@ -127359,6 +127502,7 @@
         {
             "id": "kitty_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3200,
@@ -128120,6 +128264,7 @@
         {
             "id": "kitty_light",
             "element": "light_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 4002,
@@ -128973,6 +129118,7 @@
         {
             "id": "kitty_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 2866,
@@ -129819,6 +129965,7 @@
         {
             "id": "knight_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3468,
@@ -130689,6 +130836,7 @@
         {
             "id": "knight_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3802,
@@ -131759,6 +131907,7 @@
         {
             "id": "knight_ground",
             "element": "ground_element",
+            "role": "HP",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4069,
@@ -132967,6 +133116,7 @@
         {
             "id": "knight_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3868,
@@ -133837,6 +133987,7 @@
         {
             "id": "knight_dark",
             "element": "dark_element",
+            "role": "Defense",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3735,
@@ -134951,6 +135102,7 @@
         {
             "id": "lich_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4002,
@@ -135983,6 +136135,7 @@
         {
             "id": "lich_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3668,
@@ -136959,6 +137112,7 @@
         {
             "id": "lich_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4202,
@@ -137822,6 +137976,7 @@
         {
             "id": "lich_light",
             "element": "light_element",
+            "role": "Support",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4202,
@@ -138565,6 +138720,7 @@
         {
             "id": "lich_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3868,
@@ -139416,6 +139572,7 @@
         {
             "id": "little_wizard_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3468,
@@ -140516,6 +140673,7 @@
         {
             "id": "little_wizard_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3401,
@@ -141599,6 +141757,7 @@
         {
             "id": "little_wizard_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3735,
@@ -142659,6 +142818,7 @@
         {
             "id": "little_wizard_light",
             "element": "light_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3802,
@@ -143750,6 +143910,7 @@
         {
             "id": "little_wizard_dark",
             "element": "dark_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3668,
@@ -144806,6 +144967,7 @@
         {
             "id": "mushnub_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 3534,
@@ -145691,6 +145853,7 @@
         {
             "id": "mushnub_water",
             "element": "water_element",
+            "role": "Support",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 3334,
@@ -146527,6 +146690,7 @@
         {
             "id": "mushnub_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 3000,
@@ -147317,6 +147481,7 @@
         {
             "id": "mushnub_light",
             "element": "light_element",
+            "role": "Support",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 3735,
@@ -148121,6 +148286,7 @@
         {
             "id": "mushnub_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 2866,
@@ -149007,6 +149173,7 @@
         {
             "id": "mushroom_king_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3868,
@@ -150106,6 +150273,7 @@
         {
             "id": "mushroom_king_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3868,
@@ -151002,6 +151170,7 @@
         {
             "id": "mushroom_king_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4002,
@@ -151816,6 +151985,7 @@
         {
             "id": "mushroom_king_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3868,
@@ -152586,6 +152756,7 @@
         {
             "id": "mushroom_king_dark",
             "element": "dark_element",
+            "role": "Support",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 4536,
@@ -153455,6 +153626,7 @@
         {
             "id": "ninja_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3067,
@@ -154324,6 +154496,7 @@
         {
             "id": "ninja_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 2866,
@@ -155251,6 +155424,7 @@
         {
             "id": "ninja_ground",
             "element": "ground_element",
+            "role": "HP",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4069,
@@ -156089,6 +156263,7 @@
         {
             "id": "ninja_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3334,
@@ -156973,6 +157148,7 @@
         {
             "id": "ninja_dark",
             "element": "dark_element",
+            "role": "HP",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4470,
@@ -157851,6 +158027,7 @@
         {
             "id": "orc_fire",
             "element": "fire_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3534,
@@ -158805,6 +158982,7 @@
         {
             "id": "orc_water",
             "element": "water_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3668,
@@ -159765,6 +159943,7 @@
         {
             "id": "orc_ground",
             "element": "ground_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3668,
@@ -160621,6 +160800,7 @@
         {
             "id": "orc_light",
             "element": "light_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3468,
@@ -161551,6 +161731,7 @@
         {
             "id": "orc_dark",
             "element": "dark_element",
+            "role": "HP",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3401,
@@ -162456,6 +162637,7 @@
         {
             "id": "orc_warlord_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3601,
@@ -163276,6 +163458,7 @@
         {
             "id": "orc_warlord_water",
             "element": "water_element",
+            "role": "Defense",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3735,
@@ -164228,6 +164411,7 @@
         {
             "id": "orc_warlord_ground",
             "element": "ground_element",
+            "role": "Defense",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3868,
@@ -165173,6 +165357,7 @@
         {
             "id": "orc_warlord_light",
             "element": "light_element",
+            "role": "Defense",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3935,
@@ -166122,6 +166307,7 @@
         {
             "id": "orc_warlord_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 5,
             "baseStats": {
                 "hp": 3868,
@@ -167052,6 +167238,7 @@
         {
             "id": "pigeon_fire",
             "element": "fire_element",
+            "role": "Support",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 2666,
@@ -167860,6 +168047,7 @@
         {
             "id": "pigeon_water",
             "element": "water_element",
+            "role": "Support",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 4202,
@@ -168663,6 +168851,7 @@
         {
             "id": "pigeon_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 2933,
@@ -169504,6 +169693,7 @@
         {
             "id": "pigeon_light",
             "element": "light_element",
+            "role": "Support",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 3534,
@@ -170306,6 +170496,7 @@
         {
             "id": "pigeon_dark",
             "element": "dark_element",
+            "role": "Support",
             "naturalStars": 2,
             "baseStats": {
                 "hp": 3067,
@@ -171040,6 +171231,7 @@
         {
             "id": "pup_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3401,
@@ -171948,6 +172140,7 @@
         {
             "id": "pup_water",
             "element": "water_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3868,
@@ -172754,6 +172947,7 @@
         {
             "id": "pup_ground",
             "element": "ground_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3334,
@@ -173589,6 +173783,7 @@
         {
             "id": "pup_light",
             "element": "light_element",
+            "role": "Defense",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3668,
@@ -174542,6 +174737,7 @@
         {
             "id": "pup_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3334,
@@ -175483,6 +175679,7 @@
         {
             "id": "raider_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3134,
@@ -176979,6 +177176,7 @@
         {
             "id": "raider_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3067,
@@ -178305,6 +178503,7 @@
         {
             "id": "raider_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3000,
@@ -179631,6 +179830,7 @@
         {
             "id": "raider_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3200,
@@ -180890,6 +181090,7 @@
         {
             "id": "raider_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3134,
@@ -182136,6 +182337,7 @@
         {
             "id": "raptor_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3534,
@@ -183156,6 +183358,7 @@
         {
             "id": "raptor_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3000,
@@ -184296,6 +184499,7 @@
         {
             "id": "raptor_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3534,
@@ -185481,6 +185685,7 @@
         {
             "id": "raptor_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3935,
@@ -186710,6 +186915,7 @@
         {
             "id": "raptor_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3334,
@@ -187689,6 +187895,7 @@
         {
             "id": "rogue_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3200,
@@ -188456,6 +188663,7 @@
         {
             "id": "rogue_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3067,
@@ -189223,6 +189431,7 @@
         {
             "id": "rogue_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 2933,
@@ -190057,6 +190266,7 @@
         {
             "id": "rogue_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3267,
@@ -190931,6 +191141,7 @@
         {
             "id": "rogue_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 3,
             "baseStats": {
                 "hp": 3200,
@@ -191698,6 +191909,7 @@
         {
             "id": "shark_pirate_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3868,
@@ -192974,6 +193186,7 @@
         {
             "id": "shark_pirate_water",
             "element": "water_element",
+            "role": "HP",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4202,
@@ -194159,6 +194372,7 @@
         {
             "id": "shark_pirate_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3668,
@@ -195451,6 +195665,7 @@
         {
             "id": "shark_pirate_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3601,
@@ -196727,6 +196942,7 @@
         {
             "id": "shark_pirate_dark",
             "element": "dark_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4002,
@@ -197889,6 +198105,7 @@
         {
             "id": "squidle_fire",
             "element": "fire_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4002,
@@ -198986,6 +199203,7 @@
         {
             "id": "squidle_water",
             "element": "water_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3735,
@@ -199805,6 +200023,7 @@
         {
             "id": "squidle_ground",
             "element": "ground_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4202,
@@ -200728,6 +200947,7 @@
         {
             "id": "squidle_light",
             "element": "light_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3802,
@@ -201694,6 +201914,7 @@
         {
             "id": "squidle_dark",
             "element": "dark_element",
+            "role": "Support",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4002,
@@ -202606,6 +202827,7 @@
         {
             "id": "tribal_fire",
             "element": "fire_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3534,
@@ -203438,6 +203660,7 @@
         {
             "id": "tribal_water",
             "element": "water_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3401,
@@ -204338,6 +204561,7 @@
         {
             "id": "tribal_ground",
             "element": "ground_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3468,
@@ -205223,6 +205447,7 @@
         {
             "id": "tribal_light",
             "element": "light_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3401,
@@ -206068,6 +206293,7 @@
         {
             "id": "tribal_dark",
             "element": "dark_element",
+            "role": "Attack",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 3334,
@@ -206959,6 +207185,7 @@
         {
             "id": "yeti_fire",
             "element": "fire_element",
+            "role": "HP",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4002,
@@ -207848,6 +208075,7 @@
         {
             "id": "yeti_water",
             "element": "water_element",
+            "role": "HP",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4202,
@@ -208759,6 +208987,7 @@
         {
             "id": "yeti_ground",
             "element": "ground_element",
+            "role": "HP",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4069,
@@ -209619,6 +209848,7 @@
         {
             "id": "yeti_light",
             "element": "light_element",
+            "role": "HP",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4136,
@@ -210619,6 +210849,7 @@
         {
             "id": "yeti_dark",
             "element": "dark_element",
+            "role": "HP",
             "naturalStars": 4,
             "baseStats": {
                 "hp": 4202,

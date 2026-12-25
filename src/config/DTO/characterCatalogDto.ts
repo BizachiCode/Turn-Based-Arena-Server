@@ -56,6 +56,8 @@ export type AwakeningStepDTO = {
 export type CharacterDTO = {
   id: string;
   element?: string | null;
+  /** Unity `CharacterRole` (Attack, Defense, HP, Support); null in exports older than 1.1. */
+  role?: string | null;
   naturalStars: number;
 
   baseStats: StatsDTO;

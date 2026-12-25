@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import type { ColyseusTestServer } from "@colyseus/testing";
 
 import type { ArenaBattleService } from "../src/modules/arena/arena-battle.service";
+import type { WorldBossBattleService } from "../src/modules/world-boss/world-boss-battle.service";
 import type { BattlePveSessionStepResult } from "../src/modules/battle-pve/BattlePveSession";
 import type { BattlePveService } from "../src/modules/battle-pve/battle-pve.service";
 import type { BattleSessionPort } from "../src/modules/battle-pve/battle-pve.ports";
@@ -70,11 +71,21 @@ describe("Battle room: one live battle per player + reconnection", function () {
     },
   } as unknown as ArenaBattleService;
 
+  const worldBossSettled: Array<{ userId: string; battleId: string; steps: boolean }> = [];
+  const worldBoss = {
+    startBattle: async () => new BattleSessionAdapter(new FakeSession(`W${++counter}`), "world_boss"),
+    settle: async (userId: string, battleId: string, step: BattlePveSessionStepResult | null) => {
+      worldBossSettled.push({ userId, battleId, steps: step !== null });
+      return { victory: false };
+    },
+  } as unknown as WorldBossBattleService;
+
   before(async () => {
     colyseus = await bootRooms({
       battle_pve: bindRoom(BattlePveRoom, {
         battles,
         arena,
+        worldBoss,
         limiter: allowAll,
         activeBattles: registry,
         reconnectSeconds: () => windowSeconds,
@@ -89,6 +100,7 @@ describe("Battle room: one live battle per player + reconnection", function () {
   beforeEach(async () => {
     windowSeconds = 5;
     arenaSettled.length = 0;
+    worldBossSettled.length = 0;
     await colyseus.cleanup();
   });
 
@@ -150,6 +162,17 @@ describe("Battle room: one live battle per player + reconnection", function () {
     await waitFor(() => arenaSettled.length > 0, 5000);
     assert.deepEqual(arenaSettled, [{ userId: "p3", battleId: started.battleId, victory: false }]);
     await waitFor(async () => (await registry.find("p3")) === null);
+  });
+
+  it("leaving a World Boss battle settles the damage dealt so far", async () => {
+    const room = await join("p5");
+    const started: any = await room.request("battle_start_world_boss", { uidsInSlots: ["u1"], leaderSlotIndex: 0, requestId: "w1" });
+    assert.equal(started.ok, true, JSON.stringify(started));
+    assert.equal((await registry.find("p5"))?.mode, "world_boss");
+    await room.leave();
+    await waitFor(() => worldBossSettled.length > 0, 5000);
+    assert.deepEqual(worldBossSettled, [{ userId: "p5", battleId: started.battleId, steps: true }]);
+    assert.equal(arenaSettled.length, 0);
   });
 
   it("leaving on purpose gives no reconnection window and frees the slot", async () => {

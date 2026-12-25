@@ -1,0 +1,152 @@
+{
+  "enabled": true,
+  "capacity": 200,
+  "maxLevel": 15,
+  "upgradeCurrencyId": "GO",
+  "upgradeCosts": [
+    1000,
+    1500,
+    2000,
+    3000,
+    4000,
+    5000,
+    6500,
+    8000,
+    10000,
+    12500,
+    15000,
+    18000,
+    21500,
+    25000,
+    30000
+  ],
+  "breakpoints": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "maxLines": 4,
+  "qualities": [
+    {
+      "initialLines": 0,
+      "weight": 40.0
+    },
+    {
+      "initialLines": 1,
+      "weight": 30.0
+    },
+    {
+      "initialLines": 2,
+      "weight": 18.0
+    },
+    {
+      "initialLines": 3,
+      "weight": 9.0
+    },
+    {
+      "initialLines": 4,
+      "weight": 3.0
+    }
+  ],
+  "mainStats": [
+    {
+      "stat": "HPFlat",
+      "base": 160,
+      "perLevel": 80,
+      "maxLevelBonus": 140
+    },
+    {
+      "stat": "ATKFlat",
+      "base": 10,
+      "perLevel": 5,
+      "maxLevelBonus": 15
+    },
+    {
+      "stat": "DEFFlat",
+      "base": 10,
+      "perLevel": 5,
+      "maxLevelBonus": 15
+    }
+  ],
+  "effects": [
+    {
+      "effect": "DamageDealt",
+      "slots": [
+        "Element",
+        "Role"
+      ],
+      "min": 1,
+      "max": 3
+    },
+    {
+      "effect": "DamageReduction",
+      "slots": [
+        "Element",
+        "Role"
+      ],
+      "min": 1,
+      "max": 3
+    },
+    {
+      "effect": "AdvantageDamage",
+      "slots": [
+        "Element"
+      ],
+      "min": 3,
+      "max": 5
+    },
+    {
+      "effect": "CritDamage",
+      "slots": [
+        "Element"
+      ],
+      "min": 3,
+      "max": 5
+    },
+    {
+      "effect": "Lifesteal",
+      "slots": [
+        "Element"
+      ],
+      "min": 1,
+      "max": 2
+    },
+    {
+      "effect": "BossDamage",
+      "slots": [
+        "Role"
+      ],
+      "min": 3,
+      "max": 5
+    },
+    {
+      "effect": "HealingDone",
+      "slots": [
+        "Role"
+      ],
+      "min": 3,
+      "max": 5
+    },
+    {
+      "effect": "Counterattack",
+      "slots": [
+        "Role"
+      ],
+      "min": 2,
+      "max": 3
+    }
+  ],
+  "elements": [
+    "fire_element",
+    "water_element",
+    "ground_element",
+    "light_element",
+    "dark_element"
+  ],
+  "sell": {
+    "currencyId": "GO",
+    "perQuality": 1000,
+    "perLevel": 500
+  }
+}

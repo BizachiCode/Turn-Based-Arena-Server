@@ -5,6 +5,8 @@ import {
   type ResolvedCombatFormula,
 } from "../domain/combat-formula";
 import type { BattleUnitState } from "../domain/battle-state";
+import { computeArtifactDamageMultiplier, computeArtifactHealMultiplier } from "../domain/artifact-effects";
+import { hpScalingBasisOf } from "../statuses/status-engine";
 import { buildStatusSummary, countActiveStatuses } from "../statuses/status-rules";
 import type { SkillEffectDTO, StatTermDTO, StatTermSource } from "../types/battle-data";
 
@@ -48,7 +50,7 @@ export function getEffectiveStat(unit: BattleUnitState, key: EffectiveStatKey): 
 export function readBattleStat(unit: BattleUnitState, source: StatTermSource, target: BattleUnitState = unit): number {
   switch (source) {
     case "TargetMaxHP":
-      return target.maxHp;
+      return hpScalingBasisOf(target);
 
     case "TargetSpeed":
       return getEffectiveStat(target, "spd");
@@ -64,7 +66,7 @@ export function readBattleStat(unit: BattleUnitState, source: StatTermSource, ta
 
     case "MaxHP":
     default:
-      return unit.maxHp;
+      return hpScalingBasisOf(unit);
   }
 }
 
@@ -199,7 +201,7 @@ export type DamageModifiers = {
 
 /**
  * Damage of one hit: (sum of stat terms + flat) * scaling * defense factor * Brand / DamageReduction * element
- * multiplier * glancing * crushing * critical, rounded (JS Math.round), at least `minimumDamage`.
+ * multiplier * artifacts * glancing * crushing * critical, rounded (JS Math.round), at least `minimumDamage`.
  */
 export function computeDamageFromTerms(
   formulas: CombatFormulaSnapshot | ResolvedCombatFormula,
@@ -234,6 +236,8 @@ export function computeDamageFromTerms(
   else if (relation < 0) amount *= resolved.damage.elementalDisadvantageDamageMultiplier;
   else amount *= resolved.damage.elementalNeutralDamageMultiplier;
 
+  amount *= computeArtifactDamageMultiplier(attacker, defender, relation);
+
   if (isGlancing) amount *= resolved.damage.glancingDamageMultiplier;
   if (isCrushing) amount *= resolved.damage.crushingDamageMultiplier;
 
@@ -258,14 +262,15 @@ export function computeHealAmount(
   flatHealBonus: number
 ): number {
   const basisUnit = healFromSource ? source : target;
-  const amount = (readBattleStat(basisUnit, healStat ?? "MaxHP") * finiteOr(healScale, 0)) + finiteOr(flatHealBonus, 0);
+  const amount = ((readBattleStat(basisUnit, healStat ?? "MaxHP") * finiteOr(healScale, 0)) + finiteOr(flatHealBonus, 0))
+    * computeArtifactHealMultiplier(source);
   return Math.max(formulas.healing.minimumHeal, Math.round(amount));
 }
 
 /** Shield absorb: magnitude > 1 is a flat amount, otherwise a fraction of the caster's max HP. */
 export function computeShieldValue(caster: BattleUnitState, magnitude: number): number {
   if (magnitude > 1) return Math.max(0, Math.round(magnitude));
-  return Math.max(0, Math.round(caster.maxHp * Math.max(0, magnitude)));
+  return Math.max(0, Math.round(hpScalingBasisOf(caster) * Math.max(0, magnitude)));
 }
 
 /**

@@ -1,4 +1,64 @@
 [{
+    "id": "icon_dragon_fire",
+    "name": "Dragon",
+    "sprite": "dragon_fire_icon",
+    "unlocked": true
+},{
+    "id": "icon_chick_water",
+    "name": "Chick",
+    "sprite": "chick_water_icon",
+    "unlocked": true
+},{
+    "id": "icon_knight_fire",
+    "name": "Knight",
+    "sprite": "knight_fire_icon",
+    "unlocked": true
+},{
+    "id": "icon_lich_water",
+    "name": "Lich",
+    "sprite": "lich_water_icon",
+    "unlocked": true
+},{
+    "id": "icon_kitty_dark",
+    "name": "Kitty",
+    "sprite": "kitty_dark_icon",
+    "unlocked": true
+},{
+    "id": "icon_druid_water",
+    "name": "Druid",
+    "sprite": "druid_water_icon",
+    "unlocked": true
+},{
+    "id": "icon_captain_fire",
+    "name": "Captain",
+    "sprite": "captain_fire_icon",
+    "unlocked": true
+},{
+    "id": "icon_assassin_dark",
+    "name": "Assassin",
+    "sprite": "assassin_dark_icon",
+    "unlocked": true
+},{
+    "id": "icon_duelist_ground",
+    "name": "Duelist",
+    "sprite": "duelist_ground_icon",
+    "unlocked": true
+},{
+    "id": "icon_demon_light",
+    "name": "Demon",
+    "sprite": "demon_light_icon",
+    "unlocked": true
+},{
+    "id": "icon_yeti_water",
+    "name": "Yeti",
+    "sprite": "yeti_water_icon",
+    "unlocked": true
+},{
+    "id": "icon_rogue_ground",
+    "name": "Rogue",
+    "sprite": "rogue_ground_icon",
+    "unlocked": true
+},{
     "id": "icon_1",
     "name": "icon_1",
     "sprite": "magic_book",
